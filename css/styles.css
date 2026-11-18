@@ -1,0 +1,1247 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-body: #05070c;
+    --bg-app: #0a0f18;
+    --bg-panel: #101827;
+    --bg-card: #141d2e;
+    --border: #1e293b;
+    --border-hover: #334155;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #06b6d4;
+    --accent-2: #8b5cf6;
+    --accent-glow: rgba(6, 182, 212, 0.22);
+    --purple: #a78bfa;
+    --orange: #f97316;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --font-main: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --sidebar-w: 260px;
+    --radius: 14px;
+    /* এই ভ্যারিয়েবলগুলো থিম অনুযায়ী মান পরিবর্তন করে — নিচে প্রতিটা body[data-app-theme="..."] ব্লকে ওভাররাইড করা আছে */
+    --surface-1: rgba(10, 15, 24, 0.96);
+    --surface-1-soft: rgba(10, 15, 24, 0.92);
+    --surface-2: rgba(20, 29, 46, 0.65);
+    --surface-3: rgba(20, 29, 46, 0.96);
+    --surface-tint: rgba(255,255,255,0.03);
+    --surface-tint-strong: rgba(255,255,255,0.05);
+    --input-bg: rgba(0,0,0,0.25);
+    --loader-overlay: rgba(5, 7, 12, 0.85);
+    --card-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    --modal-shadow: 0 24px 60px rgba(0,0,0,0.55);
+}
+
+/* ============================================================
+   APP THEMES — Classic Glass (:root, ডিফল্ট, উপরে সংজ্ঞায়িত, অপরিবর্তিত) বাদে বাকি একটা থিম (Aqua Dash) এখানে।
+   ------------------------------------------------------------
+   ⚠️ পুরনো Dark/Light টগলে একটা মারাত্মক বাগ ছিল: `body[data-mode="light"] .btn { background:
+   rgba(255,255,255,0.65); }` — এই রুলটার CSS specificity (.btn + attribute selector) .btn-accent-এর
+   নিজের background rule-কে (শুধু ১টা ক্লাস) ওভাররাইড করে ফেলত, ফলে Save/Process/Create New PI-এর
+   মতো প্রতিটা অ্যাকসেন্ট বাটন সাদা ব্যাকগ্রাউন্ডে সাদা টেক্সট হয়ে সম্পূর্ণ অদৃশ্য হয়ে যেত। নিচের
+   প্রতিটা থিমে `.btn:not(.btn-accent)` ব্যবহার করে এই বাগ স্থায়ীভাবে ঠিক করা হয়েছে — .btn-accent
+   সবসময় নিজের রঙিন গ্র্যাডিয়েন্ট ব্যাকগ্রাউন্ড ধরে রাখবে, যেকোনো থিমেই সাদা টেক্সট পড়ার মতো
+   কনট্রাস্ট থাকবে।
+   ============================================================ */
+
+/* ---------- Aqua Dash — হালকা টিল-গ্রে, কার্ড-বেসড ড্যাশবোর্ড লুক (ব্যবহারকারীর রেফারেন্স থেকে অনুপ্রাণিত) ---------- */
+/* ⚠️ রাউন্ড ১৪: ব্যবহারকারীর অনুরোধে Clean Light/Enterprise Blue/Warm Earthy — এই তিনটা থিম
+   সম্পূর্ণ সরিয়ে ফেলা হয়েছে। এখন থেকে App Theme-এ শুধু দুইটা অপশন: Classic Glass (:root, ডিফল্ট)
+   এবং Aqua Dash (নিচে)। */
+body[data-app-theme="aqua-dash"] {
+    --bg-body: #EAF3F2; --bg-app: #E3EFEE; --bg-panel: #FFFFFF; --bg-card: #FFFFFF;
+    --border: #D2E3E0; --border-hover: #B7D0CB;
+    --text-main: #0E2926; --text-muted: #4C6D69; --text-dim: #6F8D89;
+    --accent: #0EA5B7; --accent-2: #14B8A6; --accent-glow: rgba(14,165,183,0.20);
+    --surface-1: rgba(255,255,255,0.94); --surface-1-soft: rgba(234,243,242,0.92);
+    --surface-2: rgba(255,255,255,0.72); --surface-3: rgba(255,255,255,0.96);
+    --surface-tint: rgba(14,41,38,0.035); --surface-tint-strong: rgba(14,41,38,0.06);
+    --input-bg: rgba(14,41,38,0.05); --loader-overlay: rgba(234,243,242,0.92);
+    --card-shadow: 0 10px 26px rgba(14,58,54,0.10); --modal-shadow: 0 24px 60px rgba(14,58,54,0.18);
+}
+/* এখন শুধু একটাই light theme (Aqua Dash) বাকি আছে, তাই কম্বাইন্ড সিলেক্টরের আর দরকার নেই —
+   প্রতিটা component-override রুল এখন সরাসরি aqua-dash সিলেক্টর দিয়ে standalone আছে (রাউন্ড ১৪) */
+body[data-app-theme="aqua-dash"] .card { box-shadow: var(--card-shadow); background: var(--bg-card); }
+body[data-app-theme="aqua-dash"] .sidebar, body[data-app-theme="aqua-dash"] .topbar, body[data-app-theme="aqua-dash"] .app-footer-v2 { box-shadow: 0 1px 0 rgba(15,23,42,0.06); }
+body[data-app-theme="aqua-dash"] #bg-canvas { opacity: 0.12; }
+body[data-app-theme="aqua-dash"] .table-wrap { background: rgba(255,255,255,0.75); }
+body[data-app-theme="aqua-dash"] thead th { background: rgba(15,23,42,0.04); }
+body[data-app-theme="aqua-dash"] tbody tr:hover td { background: var(--accent-glow); }
+body[data-app-theme="aqua-dash"] .widget-grid .card { background: var(--bg-card); backdrop-filter: none; background-image: none; }
+body[data-app-theme="aqua-dash"] .modal-box, body[data-app-theme="aqua-dash"] .modal-h, body[data-app-theme="aqua-dash"] .modal-f { background: var(--bg-app); }
+body[data-app-theme="aqua-dash"] .search-box input { background: rgba(255,255,255,0.75); }
+/* ⚠️ কনট্রাস্ট বাগ ফিক্স: :not(.btn-accent) দিয়ে অ্যাকসেন্ট বাটনকে বাদ রাখা হচ্ছে, যাতে তার নিজস্ব
+   রঙিন গ্র্যাডিয়েন্ট + সাদা টেক্সট কম্বিনেশন কখনো এই হালকা-ব্যাকগ্রাউন্ড রুলে চাপা না পড়ে */
+body[data-app-theme="aqua-dash"] .btn:not(.btn-accent) { background: rgba(15,23,42,0.045); color: var(--text-main); }
+body[data-app-theme="aqua-dash"] .dash-theme-picker { background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(15,23,42,0.12); }
+body[data-app-theme="aqua-dash"] .logo-txt h1 { background: linear-gradient(135deg, var(--text-main), var(--accent)); -webkit-background-clip: text; }
+body[data-app-theme="aqua-dash"] .widget-icon { box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+body[data-app-theme="aqua-dash"] .sync-badge.offline { background: rgba(15,23,42,0.045); }
+body[data-app-theme="aqua-dash"] .role-card { background: rgba(255,255,255,0.65); }
+body[data-app-theme="aqua-dash"] .perm-tag { background: rgba(255,255,255,0.75); }
+
+/* ---------- Modern Light — সম্পূর্ণ হালকা, ক্লিন এন্টারপ্রাইজ লুক (সাদা কার্ড/সাইডবার/টপবার,
+   নীল-বেগুনি অ্যাকসেন্ট)। ব্যবহারকারীর দেওয়া রেফারেন্স ইমেজের "Modern Light" ডিজাইন অনুসরণ করে
+   Aqua Dash-এর মতোই একটা সম্পূর্ণ, স্বয়ংসম্পূর্ণ App Theme হিসেবে তৈরি — সব ভ্যারিয়েবল + প্রয়োজনীয়
+   কম্পোনেন্ট-ওভাররাইড এখানেই সংজ্ঞায়িত। ---------- */
+body[data-app-theme="modern-light"] {
+    --bg-body: #F1F4F9; --bg-app: #F6F8FB; --bg-panel: #FFFFFF; --bg-card: #FFFFFF;
+    --border: #E6EAF1; --border-hover: #CBD5E1;
+    --text-main: #1E293B; --text-muted: #64748B; --text-dim: #94A3B8;
+    --accent: #2563EB; --accent-2: #7C3AED; --accent-glow: rgba(37,99,235,0.18);
+    --surface-1: rgba(255,255,255,0.98); --surface-1-soft: rgba(255,255,255,0.95);
+    --surface-2: rgba(255,255,255,0.92); --surface-3: rgba(255,255,255,0.98);
+    --surface-tint: rgba(30,41,59,0.035); --surface-tint-strong: rgba(30,41,59,0.06);
+    --input-bg: rgba(30,41,59,0.04); --loader-overlay: rgba(246,248,251,0.92);
+    --card-shadow: 0 4px 18px rgba(15,23,42,0.06); --modal-shadow: 0 24px 60px rgba(15,23,42,0.16);
+}
+body[data-app-theme="modern-light"] .card { box-shadow: var(--card-shadow); background: var(--bg-card); }
+body[data-app-theme="modern-light"] .sidebar, body[data-app-theme="modern-light"] .topbar, body[data-app-theme="modern-light"] .app-footer-v2 { box-shadow: 0 1px 0 rgba(15,23,42,0.05); }
+body[data-app-theme="modern-light"] #bg-canvas { opacity: 0.08; }
+body[data-app-theme="modern-light"] .table-wrap { background: rgba(255,255,255,0.85); }
+body[data-app-theme="modern-light"] thead th { background: rgba(15,23,42,0.035); }
+body[data-app-theme="modern-light"] tbody tr:hover td { background: var(--accent-glow); }
+body[data-app-theme="modern-light"] .widget-grid .card { background: var(--bg-card); backdrop-filter: none; background-image: none; }
+body[data-app-theme="modern-light"] .modal-box, body[data-app-theme="modern-light"] .modal-h, body[data-app-theme="modern-light"] .modal-f { background: var(--bg-app); }
+body[data-app-theme="modern-light"] .search-box input { background: rgba(15,23,42,0.035); }
+body[data-app-theme="modern-light"] .btn:not(.btn-accent) { background: rgba(15,23,42,0.045); color: var(--text-main); }
+body[data-app-theme="modern-light"] .dash-theme-picker { background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(15,23,42,0.12); }
+body[data-app-theme="modern-light"] .logo-txt h1 { background: linear-gradient(135deg, var(--text-main), var(--accent)); -webkit-background-clip: text; }
+body[data-app-theme="modern-light"] .widget-icon { box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+body[data-app-theme="modern-light"] .sync-badge.offline { background: rgba(15,23,42,0.045); }
+body[data-app-theme="modern-light"] .role-card { background: rgba(255,255,255,0.75); }
+body[data-app-theme="modern-light"] .perm-tag { background: rgba(255,255,255,0.85); }
+
+/* ---------- Soft Dark — Classic Glass-এর চেয়ে নরম/কম-স্যাচুরেটেড নেভি ব্যাকগ্রাউন্ড, সবুজ
+   অ্যাকসেন্ট (রেফারেন্স ইমেজ অনুযায়ী)। পুরোপুরি ডার্ক থিম বলে টেক্সচার প্যাটার্ন (নিচের Accent
+   Color টেক্সচার সেকশন দেখুন) এই থিমেও Classic Glass-এর মতোই সক্রিয় রাখা হয়েছে। ---------- */
+body[data-app-theme="soft-dark"] {
+    --bg-body: #0B1220; --bg-app: #101828; --bg-panel: #161F2E; --bg-card: #1B2536;
+    --border: #293548; --border-hover: #3B4A63;
+    --text-main: #EEF2F8; --text-muted: #93A1B8; --text-dim: #67768F;
+    --accent: #22C55E; --accent-2: #10B981; --accent-glow: rgba(34,197,94,0.20);
+    --surface-1: rgba(16,24,40,0.96); --surface-1-soft: rgba(16,24,40,0.90);
+    --surface-2: rgba(27,37,54,0.62); --surface-3: rgba(27,37,54,0.96);
+    --surface-tint: rgba(255,255,255,0.03); --surface-tint-strong: rgba(255,255,255,0.05);
+    --input-bg: rgba(0,0,0,0.22); --loader-overlay: rgba(11,18,32,0.88);
+    --card-shadow: 0 12px 26px rgba(0,0,0,0.30); --modal-shadow: 0 24px 60px rgba(0,0,0,0.55);
+}
+body[data-app-theme="soft-dark"] .card { box-shadow: var(--card-shadow); }
+body[data-app-theme="soft-dark"] .sync-badge.offline { background: rgba(255,255,255,0.03); }
+
+/* ---------- Ocean Blue — Modern Light-এর মতোই হালকা মূল কনটেন্ট এরিয়া (সাদা কার্ড/টপবার), কিন্তু
+   সাইডবার একটা গাঢ় সমুদ্র-নীল ডায়াগোনাল গ্রেডিয়েন্ট (Pine/Aurora-এর মতো "sidebar-only" প্যাটার্ন,
+   তবে এবার হালকা কনটেন্টের সাথে মেশানো — রেফারেন্স ইমেজ অনুযায়ী)। Accent Color-ও নীল করে দেওয়া
+   হয়েছে যাতে "+ Quick Action"-এর মতো বাটনগুলো সাইডবারের রঙের সাথে সামঞ্জস্যপূর্ণ থাকে। ---------- */
+body[data-app-theme="ocean-blue"] {
+    --bg-body: #F1F5FB; --bg-app: #F6F9FC; --bg-panel: #FFFFFF; --bg-card: #FFFFFF;
+    --border: #E2E9F3; --border-hover: #C7D6EC;
+    --text-main: #0F2340; --text-muted: #5B7291; --text-dim: #8CA0BC;
+    --accent: #1D4ED8; --accent-2: #2563EB; --accent-glow: rgba(29,78,216,0.18);
+    --surface-1: rgba(255,255,255,0.98); --surface-1-soft: rgba(255,255,255,0.95);
+    --surface-2: rgba(255,255,255,0.92); --surface-3: rgba(255,255,255,0.98);
+    --surface-tint: rgba(15,35,64,0.035); --surface-tint-strong: rgba(15,35,64,0.06);
+    --input-bg: rgba(15,35,64,0.04); --loader-overlay: rgba(246,249,252,0.92);
+    --card-shadow: 0 4px 18px rgba(15,35,64,0.08); --modal-shadow: 0 24px 60px rgba(15,35,64,0.18);
+}
+body[data-app-theme="ocean-blue"] .card { box-shadow: var(--card-shadow); background: var(--bg-card); }
+body[data-app-theme="ocean-blue"] .topbar, body[data-app-theme="ocean-blue"] .app-footer-v2 { box-shadow: 0 1px 0 rgba(15,35,64,0.06); }
+body[data-app-theme="ocean-blue"] #bg-canvas { opacity: 0.08; }
+body[data-app-theme="ocean-blue"] .table-wrap { background: rgba(255,255,255,0.85); }
+body[data-app-theme="ocean-blue"] thead th { background: rgba(15,35,64,0.035); }
+body[data-app-theme="ocean-blue"] tbody tr:hover td { background: var(--accent-glow); }
+body[data-app-theme="ocean-blue"] .widget-grid .card { background: var(--bg-card); backdrop-filter: none; background-image: none; }
+body[data-app-theme="ocean-blue"] .modal-box, body[data-app-theme="ocean-blue"] .modal-h, body[data-app-theme="ocean-blue"] .modal-f { background: var(--bg-app); }
+body[data-app-theme="ocean-blue"] .search-box input { background: rgba(15,35,64,0.035); }
+body[data-app-theme="ocean-blue"] .btn:not(.btn-accent) { background: rgba(15,35,64,0.045); color: var(--text-main); }
+body[data-app-theme="ocean-blue"] .dash-theme-picker { background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(15,35,64,0.12); }
+body[data-app-theme="ocean-blue"] .widget-icon { box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+body[data-app-theme="ocean-blue"] .role-card { background: rgba(255,255,255,0.75); }
+body[data-app-theme="ocean-blue"] .perm-tag { background: rgba(255,255,255,0.85); }
+body[data-app-theme="ocean-blue"] .sidebar {
+    background: linear-gradient(165deg, #1E3A8A 0%, #1D4ED8 100%);
+    border-right: none; box-shadow: 2px 0 12px rgba(15,35,64,0.10);
+}
+body[data-app-theme="ocean-blue"] .nav-item { color: rgba(255,255,255,0.80); }
+body[data-app-theme="ocean-blue"] .nav-item:hover { color: #ffffff; background: rgba(255,255,255,0.12); }
+body[data-app-theme="ocean-blue"] .nav-item.active { color: #ffffff; background: linear-gradient(90deg, rgba(255,255,255,0.20), transparent); }
+body[data-app-theme="ocean-blue"] .nav-item.active::before { background: linear-gradient(180deg, #ffffff, rgba(255,255,255,0.5)); }
+body[data-app-theme="ocean-blue"] .nav-section { color: rgba(255,255,255,0.55); }
+body[data-app-theme="ocean-blue"] .nav-section::after { background: linear-gradient(90deg, rgba(255,255,255,0.25), transparent); }
+body[data-app-theme="ocean-blue"] .logo-area, body[data-app-theme="ocean-blue"] .sidebar-footer { border-color: rgba(255,255,255,0.14); }
+body[data-app-theme="ocean-blue"] .logo-icon { background: #ffffff; color: #1D4ED8; box-shadow: none; }
+body[data-app-theme="ocean-blue"] .logo-txt h1 { background: none; -webkit-text-fill-color: #ffffff; color: #ffffff; }
+body[data-app-theme="ocean-blue"] .logo-txt span { color: rgba(255,255,255,0.60); }
+body[data-app-theme="ocean-blue"] .sidebar-footer p { color: rgba(255,255,255,0.60); }
+body[data-app-theme="ocean-blue"] .user-card:hover { background: rgba(255,255,255,0.10); }
+
+/* ---------- Sunrise Gradient — Ocean Blue-এর মতোই একটা হালকা মূল কনটেন্ট এরিয়া + রঙিন সাইডবার
+   প্যাটার্ন, কিন্তু এবার সাইডবার একটা লাল→কমলা→গোলাপি "sunrise" ডায়াগোনাল গ্রেডিয়েন্ট এবং Accent
+   Color উষ্ণ কমলা/গোলাপি (রেফারেন্স ইমেজ অনুযায়ী)। ---------- */
+body[data-app-theme="sunrise-gradient"] {
+    --bg-body: #FBF3F1; --bg-app: #FDF6F4; --bg-panel: #FFFFFF; --bg-card: #FFFFFF;
+    --border: #F3E1DC; --border-hover: #E8C2B8;
+    --text-main: #3A1F1A; --text-muted: #8A6459; --text-dim: #B08D82;
+    --accent: #F97316; --accent-2: #EC4899; --accent-glow: rgba(249,115,22,0.18);
+    --surface-1: rgba(255,255,255,0.98); --surface-1-soft: rgba(255,255,255,0.95);
+    --surface-2: rgba(255,255,255,0.92); --surface-3: rgba(255,255,255,0.98);
+    --surface-tint: rgba(58,31,26,0.035); --surface-tint-strong: rgba(58,31,26,0.06);
+    --input-bg: rgba(58,31,26,0.04); --loader-overlay: rgba(253,246,244,0.92);
+    --card-shadow: 0 4px 18px rgba(58,31,26,0.07); --modal-shadow: 0 24px 60px rgba(58,31,26,0.16);
+}
+body[data-app-theme="sunrise-gradient"] .card { box-shadow: var(--card-shadow); background: var(--bg-card); }
+body[data-app-theme="sunrise-gradient"] .topbar, body[data-app-theme="sunrise-gradient"] .app-footer-v2 { box-shadow: 0 1px 0 rgba(58,31,26,0.05); }
+body[data-app-theme="sunrise-gradient"] #bg-canvas { opacity: 0.08; }
+body[data-app-theme="sunrise-gradient"] .table-wrap { background: rgba(255,255,255,0.85); }
+body[data-app-theme="sunrise-gradient"] thead th { background: rgba(58,31,26,0.035); }
+body[data-app-theme="sunrise-gradient"] tbody tr:hover td { background: var(--accent-glow); }
+body[data-app-theme="sunrise-gradient"] .widget-grid .card { background: var(--bg-card); backdrop-filter: none; background-image: none; }
+body[data-app-theme="sunrise-gradient"] .modal-box, body[data-app-theme="sunrise-gradient"] .modal-h, body[data-app-theme="sunrise-gradient"] .modal-f { background: var(--bg-app); }
+body[data-app-theme="sunrise-gradient"] .search-box input { background: rgba(58,31,26,0.035); }
+body[data-app-theme="sunrise-gradient"] .btn:not(.btn-accent) { background: rgba(58,31,26,0.045); color: var(--text-main); }
+body[data-app-theme="sunrise-gradient"] .dash-theme-picker { background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(58,31,26,0.12); }
+body[data-app-theme="sunrise-gradient"] .widget-icon { box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+body[data-app-theme="sunrise-gradient"] .role-card { background: rgba(255,255,255,0.75); }
+body[data-app-theme="sunrise-gradient"] .perm-tag { background: rgba(255,255,255,0.85); }
+body[data-app-theme="sunrise-gradient"] .sidebar {
+    background: linear-gradient(160deg, #DC2626 0%, #F97316 55%, #EC4899 100%);
+    border-right: none; box-shadow: 2px 0 12px rgba(58,31,26,0.10);
+}
+body[data-app-theme="sunrise-gradient"] .nav-item { color: rgba(255,255,255,0.82); }
+body[data-app-theme="sunrise-gradient"] .nav-item:hover { color: #ffffff; background: rgba(255,255,255,0.12); }
+body[data-app-theme="sunrise-gradient"] .nav-item.active { color: #ffffff; background: linear-gradient(90deg, rgba(255,255,255,0.22), transparent); }
+body[data-app-theme="sunrise-gradient"] .nav-item.active::before { background: linear-gradient(180deg, #ffffff, rgba(255,255,255,0.5)); }
+body[data-app-theme="sunrise-gradient"] .nav-section { color: rgba(255,255,255,0.58); }
+body[data-app-theme="sunrise-gradient"] .nav-section::after { background: linear-gradient(90deg, rgba(255,255,255,0.28), transparent); }
+body[data-app-theme="sunrise-gradient"] .logo-area, body[data-app-theme="sunrise-gradient"] .sidebar-footer { border-color: rgba(255,255,255,0.16); }
+body[data-app-theme="sunrise-gradient"] .logo-icon { background: #ffffff; color: #EC4899; box-shadow: none; }
+body[data-app-theme="sunrise-gradient"] .logo-txt h1 { background: none; -webkit-text-fill-color: #ffffff; color: #ffffff; }
+body[data-app-theme="sunrise-gradient"] .logo-txt span { color: rgba(255,255,255,0.62); }
+body[data-app-theme="sunrise-gradient"] .sidebar-footer p { color: rgba(255,255,255,0.62); }
+body[data-app-theme="sunrise-gradient"] .user-card:hover { background: rgba(255,255,255,0.12); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--border) var(--bg-body); font-family: var(--font-main); }
+html, body { height: 100%; background: var(--bg-body); color: var(--text-main); overflow: hidden; transition: background-color 0.5s ease, color 0.3s ease; }
+a { text-decoration: none; color: inherit; }
+
+#bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+.app-loader {
+    position: fixed; inset: 0; z-index: 500;
+    background: var(--loader-overlay); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+}
+.app-loader.show { display: flex; }
+.loader-spinner {
+    width: 44px; height: 44px; border: 3px solid var(--border);
+    border-top-color: var(--accent); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+.loader-text { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-icon { display: inline-block; animation: spin 0.8s linear infinite; }
+
+.app-layout { display: grid; grid-template-columns: var(--sidebar-w) 1fr; height: 100vh; position: relative; z-index: 1; }
+.sidebar { background: var(--surface-1); backdrop-filter: blur(16px); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 20; transition: transform 0.3s ease; min-height: 0; }
+.main-area { display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+.mobile-toggle { display: none; background: none; border: none; color: var(--text-main); font-size: 22px; cursor: pointer; margin-right: 12px; }
+
+.logo-area { padding: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+.logo-icon { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; box-shadow: 0 0 20px var(--accent-glow); flex-shrink: 0; overflow: hidden; }
+.logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+.logo-txt h1 { font-size: 15px; font-weight: 700; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-txt span { font-size: 10px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.5px; }
+
+.nav-menu { flex: 1; overflow-y: auto; padding: 12px 0; min-height: 0; }
+.nav-section { padding: 0 16px 6px; font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 1.5px; margin-top: 16px; display: flex; align-items: center; gap: 6px; }
+.nav-section::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: var(--text-muted); cursor: pointer; transition: 0.2s; position: relative; border-radius: 8px; margin: 2px 8px; font-size: 13px; }
+.nav-item:hover { color: var(--text-main); background: var(--surface-tint-strong); transform: translateX(3px); }
+.nav-item i { transition: transform 0.25s ease; }
+.nav-item:hover i { transform: scale(1.15); }
+.nav-item.active { color: var(--accent); background: linear-gradient(90deg, var(--accent-glow), transparent); }
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 0 3px 3px 0; }
+.nav-item.hidden { display: none !important; }
+.nav-item i { width: 16px; text-align: center; }
+.badge-nav { margin-left: auto; font-size: 9px; padding: 2px 7px; border-radius: 10px; background: linear-gradient(135deg, var(--red), #dc2626); color: #fff; font-weight: 600; }
+
+.sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--border); flex-shrink: 0; }
+.user-card { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 10px; transition: 0.2s; }
+.user-card:hover { background: rgba(255,255,255,0.04); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 11px; overflow: hidden; position: relative; box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent-glow); animation: avatarPulse 2.5s ease-in-out infinite; }
+@keyframes avatarPulse { 0%, 100% { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent-glow); } 50% { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 6px transparent; } }
+
+.topbar { height: 52px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; background: var(--surface-1-soft); backdrop-filter: blur(12px); gap: 12px; justify-content: space-between; position: relative; z-index: 50; }
+.page-title-area h2 { font-size: 17px; font-weight: 700; }
+.page-title-area p { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.search-box { position: relative; flex: 1; max-width: 360px; }
+.search-box input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-main); padding: 9px 12px 9px 36px; border-radius: 10px; font-size: 12px; outline: none; transition: 0.2s; }
+.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-dim); }
+.top-actions { display: flex; gap: 10px; align-items: center; }
+
+.sync-badge { font-size: 10px; padding: 6px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; border: 1px solid var(--border); }
+.sync-badge.online { color: var(--green); background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25); }
+.sync-badge.offline { color: var(--text-dim); background: rgba(255,255,255,0.03); }
+
+.btn { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text-main); cursor: pointer; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; white-space: nowrap; }
+.btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+.btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; }
+.btn-accent:hover { box-shadow: 0 6px 20px var(--accent-glow); }
+.live-clock { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: rgba(6,182,212,0.1); padding: 7px 11px; border-radius: 8px; border: 1px solid var(--accent-glow); }
+
+.content-scroll { flex: 1; overflow-y: auto; padding: 14px 16px; padding-bottom: 32px; scroll-behavior: smooth; }
+.page-view { display: none; animation: fadeUp 0.35s ease; }
+.page-view.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.card { background: var(--surface-2); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; transition: 0.25s; margin-bottom: 12px; }
+.card:hover { border-color: var(--border-hover); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.widget-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+
+/* ড্যাশবোর্ডে ডাটাবেজ কানেকশন স্ট্যাটাস — ছোট, পরিষ্কার পিল আকারে (লম্বা বাক্যের বদলে একটা
+   পালস-করা ডট + এক শব্দের লেবেল), যাতে জায়গা কম নেয় কিন্তু এক নজরেই বোঝা যায় Live নাকি Offline।
+   পুরো বিস্তারিত তথ্য (কখন শেষ চেক হয়েছে) hover করলে টুলটিপ হিসেবে দেখা যায় (title attribute)। */
+.db-status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; border: 1px solid var(--border); background: var(--surface-1); cursor: default; transition: 0.3s; }
+
+/* Online/Offline Mode টগল সুইচ (Settings) — ☁️ Online বাম, 💻 Offline ডান। checked/না-checked
+   অবস্থার বদলে data-mode অ্যাট্রিবিউট দিয়ে state রাখা হয়েছে যাতে app.js থেকে সহজে টগল করা যায় */
+.conn-mode-toggle { position: relative; width: 64px; height: 32px; border-radius: 999px; border: 1px solid var(--border); background: var(--input-bg); cursor: pointer; flex-shrink: 0; transition: 0.25s; padding: 0; }
+.conn-mode-toggle[data-mode="online"] { background: linear-gradient(135deg, var(--green), #059669); border-color: transparent; }
+.conn-mode-toggle[data-mode="offline"] { background: linear-gradient(135deg, var(--text-dim), var(--border-hover)); border-color: transparent; }
+.conn-mode-toggle-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 12px; transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.conn-mode-toggle[data-mode="offline"] .conn-mode-toggle-thumb { left: 33px; }
+.conn-mode-toggle-thumb::before { content: '☁️'; }
+.conn-mode-toggle[data-mode="offline"] .conn-mode-toggle-thumb::before { content: '💻'; }
+.conn-pending-pulse { animation: connPendingPulse 1.6s ease-in-out infinite; }
+@keyframes connPendingPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.db-status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.db-status-pill.online { color: var(--green); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.08); }
+.db-status-pill.online .db-status-dot { background: var(--green); box-shadow: 0 0 0 rgba(16,185,129,0.5); animation: dotPulse 2s infinite; }
+.db-status-pill.offline { color: var(--yellow); border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.08); }
+.db-status-pill.offline .db-status-dot { background: var(--yellow); }
+@keyframes dotPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); } 70% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+/* গ্রিড লেআউটের ভেতরের কার্ডে margin-bottom দরকার নেই — গ্রিডের নিজস্ব gap-ই সারিগুলোর মাঝে
+   জায়গা তৈরি করে। আগে margin-bottom + gap দুটোই একসাথে যোগ হয়ে ড্যাশবোর্ডে অতিরিক্ত ফাঁকা জায়গা
+   তৈরি করত, ফলে সবগুলো widget card দেখতে বেশি স্ক্রল করা লাগত — এই ফিক্সের পর ড্যাশবোর্ড আরও
+   কমপ্যাক্ট হয়ে কম স্ক্রলেই সব গ্যাজেট চোখে পড়ে। */
+.widget-grid > .card, .grid-2 > .card, .grid-3 > .card, .grid-4 > .card, .grid-5 > .card { margin-bottom: 0; }
+/* চওড়া মনিটরে (≥1500px) ৯টা উইজেট কার্ড ৫ কলামে সাজিয়ে ২ সারিতেই শেষ করা হচ্ছে (আগে ৪ কলামে ৩ সারি
+   লাগত) — ফলে নিচের চার্টগুলো দেখতে স্ক্রল করা লাগে না */
+@media (min-width: 1500px) { .widget-grid { grid-template-columns: repeat(5, 1fr); } }
+
+/* Smart widget background orbs — subtle gradient circles for depth */
+.widget-card-anim::after { content: ''; position: absolute; right: -12px; top: -12px; width: 72px; height: 72px; border-radius: 50%; opacity: 0.08; pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease; }
+.widget-card-anim:hover::after { opacity: 0.18; transform: scale(1.3); }
+.widget-card-anim[data-accent="cyan"]::after { background: radial-gradient(circle, var(--accent), transparent 70%); }
+.widget-card-anim[data-accent="red"]::after { background: radial-gradient(circle, var(--red), transparent 70%); }
+.widget-card-anim[data-accent="yellow"]::after { background: radial-gradient(circle, var(--yellow), transparent 70%); }
+.widget-card-anim[data-accent="purple"]::after { background: radial-gradient(circle, var(--purple), transparent 70%); }
+.widget-card-anim[data-accent="green"]::after { background: radial-gradient(circle, var(--green), transparent 70%); }
+.widget-card-anim[data-accent="orange"]::after { background: radial-gradient(circle, var(--orange), transparent 70%); }
+.widget-card-anim[data-accent="neutral"]::after { background: radial-gradient(circle, var(--text-dim), transparent 70%); }
+
+/* Widget inner bottom gradient line for extra depth */
+.widget-card-anim .widget-icon { position: relative; z-index: 2; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mb-3 { margin-bottom: 10px; } .mt-4 { margin-top: 12px; }
+
+.widget-card-anim { animation: slideInUp 0.5s ease forwards; opacity: 0; }
+@keyframes slideInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.widget-card-anim:nth-child(1) { animation-delay: 0.05s; }
+.widget-card-anim:nth-child(2) { animation-delay: 0.1s; }
+.widget-card-anim:nth-child(3) { animation-delay: 0.15s; }
+.widget-card-anim:nth-child(4) { animation-delay: 0.2s; }
+.widget-card-anim:nth-child(5) { animation-delay: 0.25s; }
+.widget-card-anim:nth-child(6) { animation-delay: 0.3s; }
+.widget-card-anim:nth-child(7) { animation-delay: 0.35s; }
+.widget-card-anim:nth-child(8) { animation-delay: 0.4s; }
+
+.w-title { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.6px; }
+.w-value { font-size: 24px; font-weight: 700; color: var(--text-main); font-family: var(--font-mono); line-height: 1.1; }
+.w-sub { font-size: 10px; color: var(--text-dim); margin-top: 3px; }
+
+/* Widget value shimmer animation */
+@keyframes valueShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+.widget-card-anim .w-value { background: linear-gradient(90deg, var(--text-main) 40%, var(--accent) 50%, var(--text-main) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: valueShimmer 4s ease-in-out infinite; }
+.widget-card-anim[data-accent="red"] .w-value { background: linear-gradient(90deg, var(--red) 40%, var(--orange) 50%, var(--red) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: valueShimmer 4s ease-in-out infinite; }
+.widget-card-anim[data-accent="yellow"] .w-value { background: linear-gradient(90deg, var(--yellow) 40%, #fbbf24 50%, var(--yellow) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: valueShimmer 4s ease-in-out infinite; }
+.widget-card-anim[data-accent="purple"] .w-value { background: linear-gradient(90deg, var(--purple) 40%, var(--accent-2) 50%, var(--purple) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: valueShimmer 4s ease-in-out infinite; }
+.widget-card-anim[data-accent="green"] .w-value { background: linear-gradient(90deg, var(--green) 40%, #14b8a6 50%, var(--green) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: valueShimmer 4s ease-in-out infinite; }
+.t-up { color: var(--green); } .t-down { color: var(--red); }
+.widget-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.18); }
+.widget-icon.cyan { background: linear-gradient(135deg, rgba(6,182,212,0.3), rgba(6,182,212,0.1)); color: var(--accent); }
+.widget-icon.red { background: linear-gradient(135deg, rgba(239,68,68,0.3), rgba(239,68,68,0.1)); color: var(--red); }
+.widget-icon.yellow { background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(245,158,11,0.1)); color: var(--yellow); }
+.widget-icon.purple { background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(139,92,246,0.1)); color: var(--purple); }
+.widget-icon.green { background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(16,185,129,0.1)); color: var(--green); }
+.widget-icon.orange { background: linear-gradient(135deg, rgba(249,115,22,0.3), rgba(249,115,22,0.1)); color: var(--orange); }
+.widget-icon.neutral { background: linear-gradient(135deg, rgba(100,116,139,0.3), rgba(100,116,139,0.1)); color: var(--text-dim); }
+
+/* Smart widget cards — gradient left accent + hover glow + subtle pattern texture */
+/* ============================================================
+   Classic Glass থিমে ড্যাশবোর্ড widget card-এ একটা সূক্ষ্ম (seamless/tileable SVG, হালকা অপাসিটি)
+   জলতরঙ্গ (ripples) প্যাটার্ন থাকে — টেক্সট readability-তে কোনো প্রভাব ফেলে না। বাকি তিনটা থিমে
+   (Aqua Dash) এই টেক্সচার বন্ধ থাকে (দেখুন উপরের থিম ব্লকে
+   background-image: none) — পরিষ্কার, মিনিমাল লুকের জন্য ইচ্ছাকৃতভাবে।
+   ============================================================ */
+.widget-grid .card { position: relative; overflow: hidden; z-index: 1; padding: 12px 14px;
+  background-image: url('../assets/textures/ripples_dark.svg');
+  background-size: 160px 160px; background-color: var(--surface-2); }
+
+.widget-grid .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px 0 0 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: 0.6; transition: opacity 0.3s ease, width 0.3s ease; }
+.widget-grid .card:hover::before { opacity: 1; width: 4px; }
+.widget-grid .card:hover { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow), 0 8px 24px rgba(0,0,0,0.2); transform: translateY(-2px); }
+.widget-grid .card { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.widget-grid .card:active { transform: translateY(0) scale(0.98); }
+/* Per-widget accent colors via data-accent attribute */
+.widget-grid .card[data-accent="red"]::before { background: linear-gradient(180deg, var(--red), var(--orange)); }
+.widget-grid .card[data-accent="red"]:hover { border-color: var(--red); box-shadow: 0 0 20px rgba(239,68,68,0.2), 0 8px 24px rgba(0,0,0,0.2); }
+.widget-grid .card[data-accent="yellow"]::before { background: linear-gradient(180deg, var(--yellow), #fbbf24); }
+.widget-grid .card[data-accent="yellow"]:hover { border-color: var(--yellow); box-shadow: 0 0 20px rgba(245,158,11,0.2), 0 8px 24px rgba(0,0,0,0.2); }
+.widget-grid .card[data-accent="purple"]::before { background: linear-gradient(180deg, var(--purple), var(--accent-2)); }
+.widget-grid .card[data-accent="purple"]:hover { border-color: var(--purple); box-shadow: 0 0 20px rgba(139,92,246,0.2), 0 8px 24px rgba(0,0,0,0.2); }
+.widget-grid .card[data-accent="green"]::before { background: linear-gradient(180deg, var(--green), #14b8a6); }
+.widget-grid .card[data-accent="green"]:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(16,185,129,0.2), 0 8px 24px rgba(0,0,0,0.2); }
+.widget-grid .card[data-accent="orange"]::before { background: linear-gradient(180deg, var(--orange), #fb923c); }
+.widget-grid .card[data-accent="orange"]:hover { border-color: var(--orange); box-shadow: 0 0 20px rgba(249,115,22,0.2), 0 8px 24px rgba(0,0,0,0.2); }
+.widget-grid .card[data-accent="neutral"]::before { background: linear-gradient(180deg, var(--text-dim), var(--border-hover)); }
+.widget-grid .card[data-accent="neutral"]:hover { border-color: var(--border-hover); box-shadow: 0 0 20px rgba(100,116,139,0.15), 0 8px 24px rgba(0,0,0,0.2); }
+/* Widget bottom accent gradient bar for premium feel */
+.widget-grid .card .w-sub { position: relative; z-index: 2; }
+
+.table-wrap { overflow-x: auto; border-radius: 11px; border: 1px solid var(--border); background: rgba(16, 24, 39, 0.35); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead th { background: var(--surface-tint); padding: 8px 10px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 9px; text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+tbody tr:hover td { background: rgba(6,182,212,0.04); }
+.f-mono { font-family: var(--font-mono); } .f-accent { color: var(--accent); }
+.badge { padding: 3px 10px; border-radius: 15px; font-size: 9px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+.badge-b { background: rgba(6,182,212,0.12); color: var(--accent); border: 1px solid rgba(6,182,212,0.15); }
+.badge-g { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.15); }
+.badge-y { background: rgba(245,158,11,0.12); color: var(--yellow); border: 1px solid rgba(245,158,11,0.15); }
+.badge-r { background: rgba(239,68,68,0.12); color: var(--red); border: 1px solid rgba(239,68,68,0.15); }
+
+.tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 12px; overflow-x: auto; gap: 2px; }
+.tab { padding: 8px 14px; cursor: pointer; font-size: 11px; color: var(--text-muted); font-weight: 600; border-bottom: 2px solid transparent; transition: 0.2s; white-space: nowrap; }
+.tab:hover { color: var(--text-main); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.fg { margin-bottom: 10px; display: flex; flex-direction: column; }
+.fg label { font-size: 10px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+.fg input, .fg select, .fg textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 12px; min-height: 34px; outline: none; transition: 0.2s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.fg select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 30px; }
+
+/* Add User ফর্মে Employee নাম অটো-সাজেস্ট ড্রপডাউন */
+.autosuggest-list {
+    position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; z-index: 40;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35); max-height: 220px; overflow-y: auto; display: none;
+}
+.autosuggest-list.show { display: block; animation: fadeIn 0.15s ease; }
+.autosuggest-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; font-size: 12px; color: var(--text-main); transition: 0.15s; }
+.autosuggest-item:hover, .autosuggest-item.active { background: var(--accent-glow); }
+.autosuggest-item img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: var(--surface-3); }
+.autosuggest-item .avatar-fallback { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+.autosuggest-item small { color: var(--text-muted); font-size: 10px; margin-left: auto; }
+.autosuggest-empty { padding: 10px 12px; font-size: 11px; color: var(--text-muted); text-align: center; }
+
+.api-config-box { background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(139,92,246,0.04)); border: 1px solid rgba(6,182,212,0.2); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.api-config-box h4 { font-size: 13px; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.api-config-box p { font-size: 10px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+
+.modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+.modal-ov.show { display: flex; animation: fadeIn 0.2s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-box { background: var(--bg-app); border: 1px solid var(--border); border-radius: 14px; width: 95%; max-width: 1100px; max-height: 90vh; overflow-y: auto; box-shadow: var(--modal-shadow); display: flex; flex-direction: column; }
+.modal-h { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg-app); z-index: 10; }
+.modal-h h3 { font-size: 14px; font-weight: 700; }
+.close-btn { background: var(--surface-tint-strong); border: 1px solid var(--border); color: var(--text-muted); width: 34px; height: 34px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.close-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.modal-f { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; position: sticky; bottom: 0; background: var(--bg-app); }
+
+#pi-modal .modal-box { width: 100%; max-width: 100%; height: 100%; max-height: 100vh; border-radius: 0; }
+/* Add QC Report ফ্লোটিং বক্সটি এখন পুরো স্ক্রিনজুড়ে খুলবে, যাতে সবগুলো কলাম একসাথে ভালোভাবে দেখা ও
+   পূরণ করা যায়। উপরের হেডার (এবং তার সাথে ক্রস/close বাটন) sticky থাকায় স্ক্রল করলেও সবসময় কর্নারে
+   দৃশ্যমান থাকবে। */
+#qc-modal .modal-box { width: 100%; max-width: 100%; height: 100%; max-height: 100vh; border-radius: 0; }
+#qc-modal .modal-h { z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+#pi-modal .modal-content-wrapper, #pi-modal > .modal-box > #print-area { background: #f8fafc; flex: 1; overflow-y: auto; }
+
+.pi-print-wrapper { font-family: 'Times New Roman', serif; color: #000; background: #fff; padding: 16px 18px; max-width: 1000px; margin: 0 auto; }
+.pi-header-section { text-align: center; margin-bottom: 12px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+.pi-logo-name-wrap { display: flex; align-items: center; justify-content: center; gap: 15px; }
+.pi-logo-img { height: 60px; width: auto; }
+.pi-company-name { font-size: 24px; font-weight: 800; color: #000; text-transform: uppercase; }
+.pi-company-address { font-size: 12px; color: #444; margin-top: 4px; }
+.pi-title { font-size: 20px; font-weight: 800; margin: 15px 0 5px; text-transform: uppercase; background: #f8fafc; padding: 8px; display: inline-block; }
+.pi-info-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr; gap: 10px 16px; margin-bottom: 14px; font-size: 12px; padding: 10px 12px; background: #fafbfc; border-radius: 8px; border: 1px solid #e2e8f0; align-items: start; }
+.pi-info-row { display: flex; flex-direction: column; gap: 6px; }
+.pi-field { display: flex; flex-direction: column; gap: 4px; }
+.pi-field label { font-weight: 700; font-size: 10px; color: #334155; text-transform: uppercase; letter-spacing: 0.2px; }
+.pi-field input, .pi-field textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; padding: 6px 8px; font-size: 11.5px; color: #000; font-family: var(--font-mono); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.pi-field input:focus, .pi-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.pi-field textarea { resize: vertical; min-height: 30px; }
+.pi-table { width: 100%; border-collapse: collapse; font-size: 11px; border: 1px solid #999; }
+.pi-table th { background: #f1f5f9; border: 1px solid #999; padding: 8px 5px; font-weight: 700; text-transform: uppercase; font-size: 10px; color: #000; }
+.pi-table td { border: 1px solid #999; padding: 4px; color: #000; }
+.pi-table input { width: 100%; border: 1px solid transparent; background: #fff; padding: 4px; font-size: 11px; outline: none; text-align: center; }
+.pi-table .total-cell { font-weight: 700; background: #eef2ff; text-align: right; }
+.pi-footer-section { margin-top: 20px; font-size: 11px; border-top: 2px solid #000; padding-top: 15px; }
+.pi-bank-details { background: #f8fafc; border: 1px dashed #94a3b8; padding: 12px; margin-bottom: 15px; border-radius: 6px; color: #334155; }
+.pi-in-words { font-style: italic; margin-bottom: 15px; font-weight: 700; padding: 8px; background: #f1f5f9; border-left: 3px solid var(--accent); color: #000; }
+.pi-signature { text-align: right; margin-top: 25px; }
+/* ⚠️ রাউন্ড ১৩ ফিক্স: আগে border-top সরাসরি .pi-signature-line (বাইরের কন্টেইনার)-এ ছিল, যার
+   ভেতরে সিগনেচার ইমেজ + নাম দুটোই থাকত — ফলে লাইনটা সবার উপরে রেন্ডার হয়ে সিগনেচার ইমেজকে
+   লাইনের নিচে ঠেলে দিত (উল্টো, ভুল)। এখন border-top শুধু .pi-signature-label (নিচের টেক্সট
+   অংশ)-এ প্রযোজ্য — সিগনেচার ইমেজ লাইনের উপরে, নাম লাইনের নিচে থাকবে (সঠিক)। */
+.pi-signature-line { width: 220px; margin-left: auto; text-align: center; }
+.pi-signature-label { border-top: 2px solid #000; padding-top: 5px; }
+
+.challan-wrapper, .qc-wrapper, .voucher-form { background: #fff; color: #000; padding: 25px; border-radius: 6px; border: 1px solid #ddd; }
+.challan-wrapper h1, .challan-wrapper h2, .challan-wrapper p, .challan-wrapper b { color: #000; }
+.challan-wrapper input[type="text"] { background: transparent; border: none; border-bottom: 1px dashed #999; color: #000; font-size: 12px; padding: 3px 5px; }
+.challan-table, .qc-table, .voucher-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.challan-table th, .qc-table th, .voucher-table th { background: #f3f4f6; color: #000; border: 1px solid #ccc; padding: 6px; font-weight: 600; }
+.challan-table td, .qc-table td, .voucher-table td { border: 1px solid #ccc; padding: 6px; color: #000; }
+.qc-wrapper h2 { text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 15px; color: #000; }
+/* বাগ ফিক্স: সাদা ব্যাকগ্রাউন্ড কাগজ-স্টাইল wrapper (challan-wrapper, qc-wrapper, voucher-form, pi-print-wrapper)-এর
+   ভেতরে থাকা প্লেইন .btn (btn-accent নয়) আগে গ্লোবাল স্টাইল থেকে হালকা/সাদা টেক্সট পেত যা সাদা ব্যাকগ্রাউন্ডে দেখা যেত না।
+   এখন এই wrapper-গুলোর ভেতরের বাটনকে আলাদাভাবে গাঢ় টেক্সট ও দৃশ্যমান বর্ডার দেওয়া হলো। */
+.challan-wrapper .btn, .qc-wrapper .btn, .voucher-form .btn, .pi-print-wrapper .btn {
+    background: #eef2f7; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.challan-wrapper .btn:hover, .qc-wrapper .btn:hover, .voucher-form .btn:hover, .pi-print-wrapper .btn:hover {
+    background: #e2e8f0; border-color: #94a3b8;
+}
+
+/* ⚠️ বাগ ফিক্স: Challan Generator-এর "DELIVERED BY" ড্রপডাউনে (এবং একই ধরনের সাদা কাগজ-স্টাইল
+   wrapper-এর ভেতরে থাকা যেকোনো <select>) সিলেক্ট করা নাম দেখা যাচ্ছিল না। আসল কারণ: এই wrapper-গুলোর
+   ব্যাকগ্রাউন্ড সবসময় সাদা (প্রিন্ট-স্টাইল কাগজের মতো, mode অনুযায়ী বদলায় না), কিন্তু <select>-এর
+   টেক্সট রঙ গ্লোবাল var(--text-main) থেকে আসত — যেটা Dark Mode-এ প্রায়-সাদা (#f1f5f9), ফলে সাদা
+   কাগজের উপর সাদা টেক্সট = অদৃশ্য। এখন এই wrapper-গুলোর ভেতরের সব select-কে নিশ্চিতভাবে গাঢ় টেক্সট +
+   সাদা ব্যাকগ্রাউন্ড দেওয়া হলো, যাতে Dark/Light — কোনো mode-এই আর অদৃশ্য না হয়।
+   .voucher-field select ইতিমধ্যে আলাদাভাবে ফিক্স করা ছিল, তাই এখানে ওভাররাইড করা হয়নি (কনফ্লিক্ট এড়াতে)। */
+.challan-wrapper select, .qc-wrapper select, .pi-print-wrapper select {
+    color: #0f172a !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important;
+}
+/* Challan Generator-এর নতুন 'label উপরে, input নিচে' ফিল্ড কার্ড — সবসময় গাঢ় টেক্সট + সাদা
+   ব্যাকগ্রাউন্ড (mode বা print যাই হোক না কেন), যাতে সংগঠিত ও readable দেখায় */
+.challan-wrapper .fg { margin-bottom: 0; }
+.challan-wrapper .fg label { color: #475569; font-size: 10px; }
+.challan-wrapper .fg input, .challan-wrapper .fg select, .challan-wrapper .fg textarea {
+    background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important; font-size: 12px !important;
+}
+.challan-wrapper .fg input:focus, .challan-wrapper .fg textarea:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-glow); }
+
+/* বাগ ফিক্স: কাস্টম ড্রপডাউনের রং (dark bg) select এলিমেন্টে কাজ করলেও, ব্রাউজার নিজের নিয়মে option-লিস্ট
+   অনেক সময় সাদা ব্যাকগ্রাউন্ডে রেন্ডার করে, কিন্তু color প্রপার্টি select থেকে ইনহেরিট হয়ে হালকা/সাদা থেকে যায় —
+   ফলে "সাদার উপর সাদা লেখা" দেখা যায় (যেমন লগইন পেজের Role ড্রপডাউন)। এখন সব option-এর জন্য স্পষ্ট গাঢ় টেক্সট
+   ও সাদা ব্যাকগ্রাউন্ড ফোর্স করা হলো, যাতে ড্রপডাউন খোলার সময় সবসময় পড়া যায়। */
+select, .fg select, #login-role { color: var(--text-main); }
+select option, .fg select option, #login-role option {
+    color: #0f172a !important; background: #ffffff !important;
+}
+/* ⚠️ রাউন্ড ১৩ ফিক্স: উপরের নিয়মটা (select { color: var(--text-main) }) সব <select>-কে হালকা/সাদা
+   টেক্সট দেয়, কিন্তু কোনো background দেয় না। .fg-এর ভেতরে থাকা select background পায় আলাদা নিয়ম
+   থেকে (নিচে দেখুন .fg select), কিন্তু .fg-এর বাইরে বেয়ার <select> বসালে (যেমন HR Settings >
+   Departments-এর "Department Head" ড্রপডাউন) ব্রাউজারের ডিফল্ট সাদা ব্যাকগ্রাউন্ডে সাদা টেক্সট থেকে
+   যায় — কার্যত অদৃশ্য। টেবিলের ভেতরে বেয়ার select ব্যবহার করতে হলে এই ক্লাসটা দিন। */
+.table-select { background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); padding: 6px 8px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.voucher-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+.voucher-brand { display: flex; flex-direction: column; }
+.voucher-logo { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.voucher-company-subtitle { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; color: #64748b; margin-top: 2px; }
+.voucher-title { font-size: 16px; font-weight: 700; color: #0f172a; }
+/* বাগ ফিক্স: .voucher-info / .voucher-field আগে আনস্টাইলড ছিল (কোনো CSS-ই ছিল না), তাই লেবেল-ইনপুট
+   গাদাগাদি হয়ে এলোমেলো দেখাত। এখন গ্রিড লেআউট + স্পষ্ট স্পেসিং যোগ করা হলো। এছাড়া গ্লোবাল
+   "select { color: var(--text-main) }" রুলের কারণে voucher-form-এর সাদা ব্যাকগ্রাউন্ডে Purpose
+   ড্রপডাউনের টেক্সট প্রায় সাদা রঙে (var(--text-main)) রেন্ডার হয়ে অদৃশ্য হয়ে যেত (সাদার উপর সাদা) —
+   এখানে স্পষ্টভাবে গাঢ় টেক্সট রঙ ফোর্স করে সেটা ঠিক করা হলো। */
+.voucher-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 4px; }
+.voucher-field { display: flex; flex-direction: column; gap: 5px; }
+.voucher-field label { font-size: 11px; font-weight: 600; color: #475569; }
+.voucher-field input, .voucher-field select {
+    width: 100%; background: #fff; border: 1px solid #cbd5e1; color: #0f172a !important;
+    padding: 8px 10px; border-radius: 6px; font-size: 12px; min-height: 34px; outline: none;
+}
+.voucher-field select { cursor: pointer; }
+.voucher-field input:focus, .voucher-field select:focus { border-color: var(--accent); }
+.transport-details { background: rgba(6,182,212,0.05); border: 1px solid var(--accent); border-radius: 6px; padding: 12px; margin: 15px 0; }
+.role-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 16px; border-radius: 12px; margin-bottom: 12px; }
+.role-header { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.role-perm-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.perm-tag { font-size: 10px; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); color: var(--text-muted); }
+.perm-tag.active { background: rgba(6,182,212,0.12); border-color: var(--accent); color: var(--accent); }
+#user-permissions-list .perm-tag { cursor: pointer; user-select: none; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px; }
+#user-permissions-list .perm-tag:hover { border-color: var(--accent); }
+#user-permissions-list .perm-tag i { font-size: 11px; opacity: 0.35; }
+#user-permissions-list .perm-tag.active i::before { content: "\f26d"; } /* bi-check-square-fill */
+#user-permissions-list .perm-tag.active i { opacity: 1; }
+
+/* ---------- রাউন্ড ২১: কাস্টম পারমিশন গ্রিড ---------- */
+.perm-preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-btn { font-size: 11px; padding: 6px 12px; }
+.perm-grid { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.perm-grid-row {
+  display: grid; grid-template-columns: 1.6fr 0.7fr 0.9fr 0.7fr 1fr;
+  align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+.perm-grid-row:last-child { border-bottom: none; }
+.perm-grid-row:nth-child(even):not(.perm-grid-header) { background: rgba(255,255,255,0.015); }
+.perm-grid-header { background: rgba(255,255,255,0.03); font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); font-weight: 700; }
+.perm-mod-name { color: var(--text-main); font-weight: 600; }
+.perm-check { display: flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text-muted); }
+.perm-check input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+.autofill-field { background: rgba(6, 182, 212, 0.12) !important; border-color: var(--accent) !important; }
+
+/* ==================== EXCEL-STYLE SPREADSHEET VIEW ==================== */
+/* ব্যবহারকারীর অনুরোধ অনুযায়ী: Create New PI, QC Report ও Delivery Challan-এর মতো ডেটা-এন্ট্রি
+   ফর্মগুলো দেখতে যেন সত্যিকারের Microsoft Excel spreadsheet-এর মতো লাগে (ধূসর কলাম-হেডার রো,
+   cell গ্রিডলাইন, নীল ফোকাস আউটলাইন, ধূসর row-number কলাম) — এই ক্লাসগুলো সেই জন্য। */
+.excel-toolbar {
+    display: flex; align-items: center; gap: 10px; background: #f1f3f4; border: 1px solid #d0d0d0;
+    border-bottom: none; padding: 7px 12px; font-size: 10px; color: #5f6368; border-radius: 6px 6px 0 0;
+    font-weight: 600;
+}
+.excel-toolbar i { color: #1a73e8; font-size: 12px; }
+.excel-sheet-wrap { border: 1px solid #d0d0d0; border-radius: 6px; overflow-x: auto; background: #fff; }
+.excel-colrow th {
+    background: #f1f3f4 !important; color: #5f6368 !important; font-weight: 700 !important; text-align: center !important;
+    border: 1px solid #d0d0d0 !important; font-size: 9px !important; padding: 3px !important; text-transform: none !important;
+    white-space: nowrap;
+}
+/* ⚠️ রাউন্ড ১৩ ফিক্স: .excel-table-এর ভেতরের input-এ কালো টেক্সট (color:#000, নিচে দেখুন) হার্ডকোড
+   করা — এটা Supplier Order Sheet-এর প্রিন্ট এরিয়াতে ঠিকমতো দেখায় কারণ সেটা .pi-print-wrapper-এর
+   ভেতরে থাকে (যেটা সাদা ব্যাকগ্রাউন্ড দেয়)। কিন্তু "Add Received Goods" মডালে একই .excel-table
+   ক্লাস ব্যবহার হয়েছে কোনো সাদা wrapper ছাড়াই, ডার্ক-থিম মডালের ভেতরে — ফলে কালো টেক্সট ডার্ক
+   ব্যাকগ্রাউন্ডে অদৃশ্য হয়ে যাচ্ছিল। এখন .excel-table নিজেই সবসময় সাদা ব্যাকগ্রাউন্ড বহন করে, তাই
+   কোনো wrapper ছাড়াই যেকোনো জায়গায় ব্যবহার করলেও ঠিকমতো দেখাবে। */
+.excel-table { border-collapse: collapse !important; width: 100%; font-family: 'Calibri', Arial, sans-serif; background: #ffffff; }
+.excel-table th { background: #f8f9fa !important; border: 1px solid #d0d0d0 !important; color: #202124 !important; }
+.excel-table td { border: 1px solid #d0d0d0 !important; color: #000; }
+.excel-table td:first-child {
+    background: #f1f3f4 !important; text-align: center; font-weight: 700; color: #5f6368 !important; width: 32px;
+}
+.excel-table input, .excel-table textarea {
+    border: none !important; background: transparent !important; font-family: 'Calibri', Arial, sans-serif !important;
+    width: 100%; color: #000; font-size: 13px; padding: 8px 6px; min-height: 34px;
+}
+.excel-table input:focus, .excel-table td[contenteditable]:focus, .excel-table textarea:focus {
+    outline: 2px solid #1a73e8 !important; outline-offset: -2px; background: #e8f0fe !important;
+}
+.excel-table td[contenteditable] { cursor: cell; padding: 6px; }
+.excel-table td[contenteditable]:hover, .excel-table td:has(input):hover { background: #f6f9ff; }
+
+/* QC টেবিলের কলামগুলো আগে খুব সরু হয়ে যেত এবং টাইপ করা লেখা দেখা যেত না — এখন প্রতিটি কলামের
+   জন্য নির্দিষ্ট ন্যূনতম প্রস্থ দেওয়া হলো, প্রয়োজনে টেবিলটি হরাইজন্টালি স্ক্রল হবে (.excel-sheet-wrap
+   -এ ইতিমধ্যে overflow-x:auto আছে) */
+.qc-table { min-width: 1360px; table-layout: fixed; }
+.qc-table th:nth-child(1), .qc-table td:nth-child(1) { width: 110px; }
+.qc-table th:nth-child(2), .qc-table td:nth-child(2) { width: 140px; }
+.qc-table th:nth-child(3), .qc-table td:nth-child(3) { width: 130px; }
+.qc-table th:nth-child(4), .qc-table td:nth-child(4) { width: 130px; }
+.qc-table th:nth-child(5), .qc-table td:nth-child(5) { width: 120px; }
+.qc-table th:nth-child(6), .qc-table td:nth-child(6) { width: 120px; }
+.qc-table th:nth-child(7), .qc-table td:nth-child(7) { width: 75px; }
+.qc-table th:nth-child(8), .qc-table td:nth-child(8) { width: 75px; }
+.qc-table th:nth-child(9), .qc-table td:nth-child(9) { width: 85px; }
+.qc-table th:nth-child(10), .qc-table td:nth-child(10) { width: 75px; }
+.qc-table th:nth-child(11), .qc-table td:nth-child(11) { width: 85px; }
+.qc-table th:nth-child(12), .qc-table td:nth-child(12) { width: 220px; }
+.qc-table input, .qc-table textarea { font-size: 13px !important; padding: 8px 6px !important; }
+.qc-table td:first-child { background: transparent !important; text-align: left; font-weight: 400; color: #000 !important; }
+
+/* ===== QC Inspection Report — নতুন রিডিজাইন করা লেআউট (ইউজার প্রদত্ত রেফারেন্স ডিজাইন অনুযায়ী)।
+   আগে প্রতিটি সারিতে নিজস্ব Date/Challan/Order/Supplier/Buyer টাইপ করতে হতো — একই Challan-এর একাধিক
+   আইটেম QC করতে গেলে বারবার একই তথ্য পুনরায় লিখতে হতো। এখন এই তথ্যগুলো একবার হেডারে দিলেই নিচের
+   সব সারিতে (PI/Style/Item ভিত্তিক) প্রযোজ্য হয় — Challan No দিলে হেডার + প্রতিটি আইটেমের সারিও
+   Received Goods থেকে অটো-জেনারেট হয়ে যায়। ===== */
+.qc-doc-banner { background: #bdd7ee; color: #000; text-align: center; font-size: 26px; font-weight: 800; padding: 16px 10px; border-top: 3px dashed #7f7f7f; letter-spacing: 0.5px; }
+.qc-doc-subbanner { background: #a6a6a6; color: #000; text-align: center; font-size: 14px; font-weight: 600; padding: 8px; border-top: 1px solid #000; }
+.qc-doc-body { padding: 16px; }
+.qc-doc-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; margin: 14px 0 18px; }
+.qc-doc-field { display: flex; align-items: stretch; min-height: 34px; }
+.qc-doc-field.qc-doc-empty { visibility: hidden; }
+.qc-doc-field label {
+    flex-shrink: 0; min-width: 110px; display: flex; align-items: center;
+    background: #ed7d31; color: #000; font-weight: 700; font-size: 11px; padding: 0 10px;
+}
+.qc-doc-field input {
+    flex: 1; background: #ececec; border: 1px solid #bfbfbf; color: #000;
+    padding: 0 10px; font-size: 12px; min-width: 0;
+}
+.qc-doc-field input:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: #fff; }
+.qc-doc-table { border-collapse: collapse; width: 100%; min-width: 1100px; table-layout: fixed; font-size: 12px; }
+.qc-doc-table th { background: #ed7d31 !important; color: #000 !important; border: 1px solid #c86a1f !important; padding: 7px 6px; font-weight: 700; text-align: center; }
+.qc-doc-table td { border: 1px solid #ccc; color: #000; padding: 0; }
+.qc-doc-table th:nth-child(1), .qc-doc-table td:nth-child(1) { width: 100px; }
+.qc-doc-table th:nth-child(2), .qc-doc-table td:nth-child(2) { width: 110px; }
+.qc-doc-table th:nth-child(3), .qc-doc-table td:nth-child(3) { width: 130px; }
+.qc-doc-table th:nth-child(4), .qc-doc-table td:nth-child(4) { width: 90px; }
+.qc-doc-table th:nth-child(5), .qc-doc-table td:nth-child(5) { width: 90px; }
+.qc-doc-table th:nth-child(6), .qc-doc-table td:nth-child(6) { width: 90px; }
+.qc-doc-table th:nth-child(7), .qc-doc-table td:nth-child(7) { width: 85px; }
+.qc-doc-table th:nth-child(8), .qc-doc-table td:nth-child(8) { width: 80px; }
+.qc-doc-table th:nth-child(9), .qc-doc-table td:nth-child(9) { width: 200px; }
+.qc-doc-table input, .qc-doc-table textarea, .qc-doc-table select {
+    width: 100%; height: 100%; border: none; background: transparent; color: #000;
+    font-size: 12px; padding: 8px 6px; min-height: 34px; outline: none; box-sizing: border-box;
+}
+.qc-doc-table input:focus, .qc-doc-table textarea:focus { background: #eef6ff; outline: 2px solid var(--accent); outline-offset: -2px; }
+.qc-doc-table tr:nth-child(even) td { background: #f7f7f7; }
+.qc-doc-table .qc-f-reject-pct, .qc-doc-table .qc-f-result { padding: 8px 6px; text-align: center; font-weight: 700; }
+.table-wrap table:has(#rg-items-tbody) { min-width: 780px; }
+#rg-items-tbody input, #rg-items-tbody textarea { font-size: 12px; padding: 6px; }
+
+.toast-container { position: fixed; top: 72px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--surface-3); backdrop-filter: blur(10px); border: 1px solid var(--border); color: var(--text-main); padding: 12px 16px; border-radius: 10px; font-size: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.35); animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards; display: flex; align-items: center; gap: 8px; min-width: 260px; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(24px); } }
+
+.gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-upload-area { display: flex; align-items: center; gap: 14px; padding: 16px; background: rgba(0,0,0,0.15); border: 2px dashed var(--border); border-radius: 11px; margin-bottom: 16px; cursor: pointer; transition: 0.2s; }
+.logo-upload-area:hover { border-color: var(--accent); }
+.logo-preview-box { width: 72px; height: 72px; border-radius: 11px; background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--border); flex-shrink: 0; }
+.logo-preview-box img { width: 100%; height: 100%; object-fit: contain; }
+.placeholder-icon { font-size: 26px; color: var(--text-dim); }
+
+.login-bg-anim { position: absolute; inset: 0; overflow: hidden; }
+.login-bg-anim::before, .login-bg-anim::after { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(90px); opacity: 0.28; animation: blobMove 12s ease-in-out infinite alternate; }
+.login-bg-anim::before { background: var(--accent); top: -100px; right: -100px; }
+.login-bg-anim::after { background: var(--accent-2); bottom: -100px; left: -100px; animation-delay: -6s; }
+/* লগইন স্ক্রিনের ব্যাকগ্রাউন্ড আগে সম্পূর্ণ অস্বচ্ছ ছিল, ফলে পেছনের গ্যালাক্সি/পার্টিকেল অ্যানিমেশন (#bg-canvas)
+   একদমই দেখা যেত না। এখন কিছুটা স্বচ্ছ রেখে পার্টিকেলগুলো হালকাভাবে দেখা যাবে, যা ড্যাশবোর্ডের সাথে
+   ভিজ্যুয়াল ধারাবাহিকতা তৈরি করে এবং প্রথম দর্শনেই অ্যাপটিকে আরও প্রাণবন্ত মনে করায়। */
+/* লগইন স্ক্রিনের ব্যাকগ্রাউন্ডে গার্মেন্টস এক্সেসরিজের ছবি বসানো হয়েছে, তার উপর একটি গাঢ় গ্র্যাডিয়েন্ট
+   ওভারলে দেওয়া আছে (linear-gradient) যাতে ছবিটি দেখা যায় কিন্তু লগইন কার্ড ও টেক্সট সবসময় স্পষ্ট পড়া যায়। */
+.login-screen {
+    position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 0.4s ease;
+    background:
+        linear-gradient(135deg, rgba(6, 11, 24, 0.90), rgba(10, 20, 40, 0.85)),
+        url('../assets/bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.login-box { width: 100%; max-width: 420px; padding: 40px 36px; background: rgba(10, 18, 35, 0.96); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 26px; box-shadow: 0 32px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(6,182,212,0.06); position: relative; overflow: hidden; animation: loginBoxIn 0.5s cubic-bezier(0.16,1,0.3,1); }
+/* কার্ডের উপরে একটা সরু, ধীরে ধীরে চলমান গ্র্যাডিয়েন্ট লাইন — সূক্ষ্ম কিন্তু আকর্ষণীয় ডিটেইল */
+.login-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); background-size: 200% 100%; animation: loginTopBar 3s linear infinite; }
+@keyframes loginTopBar { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes loginBoxIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.login-title { text-align: center; margin-bottom: 28px; }
+.login-title h1 { color: var(--accent); font-size: 28px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.5px; }
+.login-title p { color: var(--text-muted); font-size: 12px; margin-bottom: 0; }
+.login-logo-mark {
+    margin: 0 auto 16px; width: 56px; height: 56px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center;
+    justify-content: center; font-size: 26px; color: #fff; box-shadow: 0 0 0 6px rgba(6,182,212,0.08), 0 8px 24px var(--accent-glow);
+    animation: logoPulse 3s ease-in-out infinite; position: relative;
+}
+.login-logo-mark::after {
+    content: ''; position: absolute; inset: -8px; border-radius: 20px; border: 1px dashed rgba(6,182,212,0.3);
+    animation: spin 14s linear infinite;
+}
+/* লগইন স্ক্রিনে আসল সফটওয়্যার লোগো (icon + wordmark একসাথে) — স্বয়ংক্রিয়ভাবে ভেসে ওঠার সূক্ষ্ম অ্যানিমেশনসহ */
+.login-logo-img {
+    display: block; margin: 0 auto 18px; max-width: 260px; width: 80%; height: auto;
+    filter: drop-shadow(0 4px 18px var(--accent-glow)) brightness(1.25) contrast(1.2) saturate(1.3);
+    animation: gentleFloat 3.5s ease-in-out infinite;
+}
+.login-input-group { margin-bottom: 16px; }
+.login-input-group label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+.login-input-wrap { position: relative; display: flex; align-items: center; }
+.login-input-icon { position: absolute; left: 14px; font-size: 14px; color: var(--text-dim); pointer-events: none; transition: 0.2s; }
+.login-input-wrap input, .login-input-wrap select {
+    width: 100%; padding: 12px 14px 12px 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--input-bg); color: var(--text-main); font-size: 13px; transition: 0.2s;
+}
+.login-input-wrap select { padding-right: 30px; }
+.login-input-wrap input:focus, .login-input-wrap select:focus {
+    border-color: var(--accent); background: rgba(6,182,212,0.06); box-shadow: 0 0 0 3px rgba(6,182,212,0.12); outline: none;
+}
+.login-input-wrap input:focus ~ .login-input-icon, .login-input-wrap:focus-within .login-input-icon { color: var(--accent); }
+.login-pass-toggle {
+    position: absolute; right: 6px; background: none; border: none; color: var(--text-dim); cursor: pointer;
+    padding: 8px; display: flex; align-items: center; justify-content: center; transition: 0.15s; border-radius: 6px;
+}
+.login-pass-toggle:hover { color: var(--accent); background: rgba(6,182,212,0.08); }
+
+/* ============================================================
+   হালকা-ব্যাকগ্রাউন্ড থিমে লগইন স্ক্রিন ফিক্স
+   ------------------------------------------------------------
+   ⚠️ মূল বাগ: .login-box-এর ব্যাকগ্রাউন্ড আগে সবসময় গাঢ় নেভি রঙে (rgba(10,18,35,0.96)) হার্ডকোড করা
+   ছিল, অথচ ভেতরের টেক্সট var(--text-main)/var(--text-muted) থেকে রঙ নিত — যেগুলো হালকা থিমে গাঢ়
+   রঙে বদলে যায়। ফলে গাঢ় টেক্সট গাঢ় কার্ডের উপর বসে অদৃশ্য হয়ে যেত। এখন হালকা থিমে পুরো লগইন
+   কার্ডও হালকা করে দেওয়া হলো, যাতে ভেতরের সব টেক্সট স্বয়ংক্রিয়ভাবে সঠিক কনট্রাস্টে দেখা যায়।
+   ============================================================ */
+body[data-app-theme="aqua-dash"] .login-screen {
+    background:
+        linear-gradient(135deg, rgba(240, 242, 245, 0.94), rgba(226, 232, 240, 0.90)),
+        url('../assets/bg.jpg');
+    background-size: cover; background-position: center;
+}
+body[data-app-theme="aqua-dash"] .login-box {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 32px 70px rgba(15, 23, 42, 0.18), 0 0 0 1px var(--accent-glow);
+}
+body[data-app-theme="aqua-dash"] .login-bg-anim::before, body[data-app-theme="aqua-dash"] .login-bg-anim::after { opacity: 0.16; }
+body[data-app-theme="aqua-dash"] .login-logo-mark::after { border-color: var(--accent-glow); }
+.login-submit-btn {
+    width: 100%; justify-content: center; padding: 13px; margin-top: 6px; font-size: 13px; border-radius: 10px;
+    box-shadow: 0 6px 20px var(--accent-glow); transition: 0.2s;
+}
+.login-submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 26px var(--accent-glow); }
+.login-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.login-action-note { margin-top: 18px; text-align: center; font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+@keyframes blobMove { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.1); } 100% { transform: translate(0,0) scale(1); } }
+@keyframes logoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.chart-anim { animation: slideInUp 0.7s ease forwards; opacity: 0; animation-delay: 0.3s; }
+.action-btn { padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s; }
+.action-view { background: rgba(6,182,212,0.12); color: var(--accent); border: 1px solid rgba(6,182,212,0.2); }
+.action-edit { background: rgba(245,158,11,0.12); color: var(--yellow); border: 1px solid rgba(245,158,11,0.2); }
+.action-delete { background: rgba(239,68,68,0.12); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+
+.rg-highlight { background: rgba(6,182,212,0.08) !important; border-left: 3px solid var(--accent) !important; }
+/* B1: Challan Generator পূর্ণ-স্ক্রিন মোডাল — Minimize চাপলে স্বাভাবিক মোডাল সাইজে সংকুচিত হয় */
+#challan-fullscreen-box.minimized { width: 95% !important; height: auto !important; max-width: 1100px !important; max-height: 90vh !important; border-radius: 14px !important; }
+/* B3: Status "Hold" করা হলে Planning & Overdue-তে লাল হাইলাইট হয়ে থাকবে */
+.del-plan-hold { background: rgba(239,68,68,0.07) !important; border-left: 3px solid var(--red) !important; }
+.rg-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.rg-stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px; text-align: center; transition: 0.3s; }
+.rg-stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.rg-stat-value { font-size: 20px; font-weight: 700; font-family: var(--font-mono); color: var(--accent); }
+.rg-stat-label { font-size: 9px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
+.rg-due-positive { color: var(--green) !important; font-weight: 700; }
+.rg-due-negative { color: var(--red) !important; font-weight: 700; }
+.due-qty-input { background: rgba(16,185,129,0.05) !important; border-color: rgba(16,185,129,0.2) !important; color: var(--green) !important; font-weight: 700; cursor: not-allowed; }
+.due-qty-input.due-negative { background: rgba(239,68,68,0.05) !important; border-color: rgba(239,68,68,0.2) !important; color: var(--red) !important; }
+
+.app-footer { background: var(--surface-1); border-top: 1px solid var(--border); padding: 10px 16px; }
+.footer-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-credit { font-size: 11px; color: var(--text-muted); }
+.footer-credit span { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+.footer-link { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-size: 10px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); transition: 0.2s; }
+.footer-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px var(--accent-glow); }
+.footer-version { font-size: 9px; color: var(--text-dim); font-family: var(--font-mono); text-align: center; margin-top: 4px; width: 100%; }
+
+.app-footer-v2 { padding: 10px 20px; background: var(--surface-1); border-top: 1px solid var(--border); position: relative; }
+/* ফুটারের উপরে সূক্ষ্ম গ্র্যাডিয়েন্ট লাইন — বাকি অ্যাপের সাথে ভিজ্যুয়াল কনসিস্টেন্সির জন্য */
+.app-footer-v2::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: 0.5; }
+.footer-content-v2 { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.footer-left-v2 { display: flex; align-items: center; gap: 8px; }
+/* লোগোর নিজস্ব রং কম কনট্রাস্ট/হালকা হওয়ায় ফুটারের ব্যাকগ্রাউন্ডে ভালোভাবে বোঝা যাচ্ছিল না —
+   একটা হালকা কনট্রাস্ট চিপ (ব্যাকগ্রাউন্ড + বর্ডার) যোগ করা হয়েছে, উচ্চতা আগের ২৪পিক্সেলের
+   মধ্যেই রাখা হয়েছে (box-sizing:border-box দিয়ে) যাতে ফুটারের সাইজ মোটেও না বাড়ে। */
+.footer-logo-chip { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 8px; border-radius: 7px; box-sizing: border-box; background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)); border: 1px solid var(--border); }
+body[data-app-theme="aqua-dash"] .footer-logo-chip { background: linear-gradient(135deg, rgba(15,23,42,0.06), rgba(15,23,42,0.02)); }
+.footer-logo-img { height: 17px; width: auto; object-fit: contain; opacity: 1; filter: drop-shadow(0 0 5px var(--accent-glow)) brightness(1.3) contrast(1.25) saturate(1.35); }
+.footer-logo-fallback-text { font-size: 13px; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.footer-version-v2 { font-size: 9px; color: var(--accent); font-family: var(--font-mono); font-weight: 700; background: var(--accent-glow); padding: 2px 7px; border-radius: 5px; }
+.footer-divider-v2 { width: 1px; height: 14px; background: var(--border); }
+.footer-credit-v2 { font-size: 11px; color: var(--text-dim); display: flex; align-items: center; }
+.footer-credit-v2 span { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; margin: 0 3px; }
+.app-footer-v2 .footer-links { display: flex; gap: 6px; }
+.app-footer-v2 .footer-link { padding: 4px 9px; font-size: 11px; display: flex; align-items: center; gap: 5px; }
+.footer-phone-v2 { color: var(--text-dim); text-decoration: none; }
+.footer-phone-v2:hover { color: var(--accent); }
+@media (max-width: 640px) {
+    .footer-content-v2 { justify-content: center; gap: 10px; }
+    .footer-divider-v2 { display: none; }
+}
+
+@media print {
+    @page { size: A4; margin: 10mm; }
+    body * { visibility: hidden; }
+    [id^="print-area"], [id^="print-area"] *, #pi-print-wrapper, #pi-print-wrapper * { visibility: visible; }
+    /* মূল বাগ ফিক্স ১: আগে .modal-ov (position:fixed) ও .modal-box/#print-area (max-height, overflow-y:auto)
+       এর কারণে প্রিন্ট করার সময় শুধু স্ক্রলড ভিউপোর্টের অংশটুকু প্রিন্ট হতো, বাকি ডেটা কেটে যেত বা প্রিন্ট লেআউট
+       এলোমেলো দেখাত। এখন প্রিন্টের সময় এই সব fixed/overflow constraint সম্পূর্ণ বাতিল করে স্বাভাবিক
+       ডকুমেন্ট ফ্লো-তে বসানো হচ্ছে, যাতে যত রো/পেজ লাগুক পুরো কনটেন্ট প্রিন্ট হয়। */
+    /* মূল বাগ ফিক্স ২ (গুরুত্বপূর্ণ): আগে এখানে SEMUA .modal-ov-কে "display:block !important" জোর করে
+       দেওয়া হতো — অর্থাৎ QC Report, Add Item, Process Salary ইত্যাদি বন্ধ থাকা প্রতিটি মোডালই প্রিন্টের সময়
+       জোর করে খুলে যেত এবং বর্তমানে যে পেজ/মোডাল আসলে প্রিন্ট করতে চাওয়া হচ্ছিল তার সাথে একসাথে ওভারল্যাপ
+       করে প্রিন্ট হয়ে যেত (যেমন QC রিপোর্ট + Delivery Challan একসাথে)। এখন শুধুমাত্র যে মোডাল সত্যিই খোলা
+       আছে (.show ক্লাসসহ) সেটাই দেখানো হবে; বাকি সব বন্ধ মোডাল স্পষ্টভাবে লুকানো থাকবে। */
+    .modal-ov:not(.show) { display: none !important; }
+    .modal-ov.show { position: static !important; background: none !important; display: block !important; backdrop-filter: none !important; }
+    .modal-box, #pi-modal .modal-box { position: static !important; width: 100% !important; max-width: 100% !important;
+        height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important;
+        border: none !important; border-radius: 0 !important; }
+    #pi-modal .modal-content-wrapper, #pi-modal > .modal-box > #print-area, #print-area {
+        overflow: visible !important; height: auto !important; max-height: none !important; }
+    #pi-print-wrapper, [id^="print-area"] { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; padding: 0; }
+    /* প্রিন্ট করা ডকুমেন্টে (PI, Challan) date picker যেন ব্রাউজারের ডিফল্ট ক্যালেন্ডার-আইকন সহ না দেখিয়ে
+       সাধারণ টেক্সটের মতো পরিষ্কার দেখায়, তার জন্য বর্ডার/ব্যাকগ্রাউন্ড সরিয়ে দেওয়া হলো */
+    [id^="print-area"] input[type="date"], #pi-print-wrapper input[type="date"] {
+        border: none !important; background: transparent !important; -webkit-appearance: none; appearance: none;
+    }
+    [id^="print-area"] input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
+    .pi-field input, .pi-field textarea { border: none !important; border-bottom: 1px solid #94a3b8 !important; border-radius: 0 !important; padding: 2px 2px !important; background: transparent !important; box-shadow: none !important; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; page-break-after: auto; }
+    thead { display: table-header-group; }
+    .no-print { display: none !important; }
+
+    /* ===== A4 প্রিন্ট অপ্টিমাইজেশন (গুরুত্বপূর্ণ ফিক্স) =====
+       স্ক্রিনে সহজে টাইপ করার জন্য PI/Supplier Order/QC-এর মতো Excel-স্টাইল টেবিলগুলোর একটা
+       নির্দিষ্ট ন্যূনতম প্রস্থ (min-width, যেমন ১৩৬০px) সেট করা থাকে, যা ডেস্কটপ স্ক্রিনে ভালো
+       কিন্তু A4 পেজের প্রকৃত প্রিন্টেবল প্রস্থের (~190mm) চেয়ে অনেক বেশি। এই min-width প্রিন্টের সময়
+       ওভাররাইড না করলে হয় টেবিল কেটে একাধিক পেজে ভেঙে যায়, নয়তো ব্রাউজার জোর করে পুরো টেবিল
+       ছোট করে ফেলায় লেখা অস্পষ্ট/অতিরিক্ত ছোট দেখায়। তাই প্রিন্টের সময় এই টেবিলগুলোকে A4-এর
+       প্রকৃত প্রস্থ অনুযায়ী নতুন করে সাজানো (reflow) হচ্ছে — ফলে না জায়গা নষ্ট হবে, না লেখা কাটা পড়বে। */
+    .excel-table, .qc-table, .pi-table, .qc-doc-table {
+        min-width: 0 !important; width: 100% !important; table-layout: auto !important;
+    }
+    .excel-table th, .excel-table td, .qc-table th, .qc-table td, .qc-doc-table th, .qc-doc-table td {
+        font-size: 9px !important; padding: 3px 2px !important;
+    }
+    .excel-table input, .excel-table textarea, .qc-table input, .qc-table textarea,
+    .qc-doc-table input, .qc-doc-table textarea {
+        font-size: 9px !important; padding: 2px !important; min-height: auto !important;
+    }
+    .qc-doc-banner { font-size: 18px !important; padding: 8px !important; }
+    .qc-doc-subbanner { font-size: 11px !important; padding: 5px !important; }
+    .qc-doc-field label { font-size: 9px !important; min-width: 80px !important; }
+    .qc-doc-field input { font-size: 9px !important; }
+    .excel-sheet-wrap, #print-area, [id^="print-area"] { overflow: visible !important; }
+    /* প্রিন্টে টেক্সট যাতে ছোট হয়েও স্পষ্ট থাকে এবং কালার প্রিন্টার না থাকলেও গ্রেস্কেলে ভালো দেখায় */
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ==================== ল্যাপটপ/মাঝারি স্ক্রিন রেসপন্সিভনেস (১০২৫px – ১৪৪০px) ====================
+   সাধারণ ল্যাপটপ রেজোলিউশন (যেমন 1366×768, 1280×800, 1440×900)-এ আগে টপবারের সার্চ বক্স, বাটন,
+   সিঙ্ক ব্যাজ ও লাইভ ক্লক একসাথে জায়গা না পেয়ে একে অপরের উপর উঠে যেত বা কাটা পড়ে যেত। এই সেকশনে
+   সাইডবার একটু সংকুচিত করে এবং টপবারের কম-জরুরি টেক্সট/এলিমেন্ট ধাপে ধাপে লুকিয়ে সবকিছু এক লাইনে
+   পরিষ্কারভাবে ফিট করানো হয়েছে। */
+@media (max-width: 1440px) {
+    :root { --sidebar-w: 224px; }
+    .search-box { max-width: 220px; }
+    .live-clock { display: none; }
+}
+@media (max-width: 1300px) { .widget-grid, .rg-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1300px) {
+    .top-actions .btn span { display: none; }
+    .top-actions .btn { padding: 8px 10px; }
+    .sync-badge span, .sync-badge { font-size: 0; padding: 7px 9px; }
+    .sync-badge i { font-size: 13px; }
+}
+@media (max-width: 1160px) {
+    .search-box { display: none; }
+    :root { --sidebar-w: 84px; }
+    .sidebar .logo-txt, .sidebar .nav-section, .nav-item span:not(.badge-nav),
+    .sidebar-footer .user-card > div:last-child { display: none; }
+    .nav-item { justify-content: center; padding: 12px; }
+    .nav-item i { font-size: 18px; margin: 0; }
+    .logo-area { justify-content: center; padding: 18px 0; }
+    .sidebar-footer .user-card { justify-content: center; }
+    .sidebar-footer .user-card > div:first-child { margin-left: 0; }
+}
+@media (max-width: 1024px) { .widget-grid { grid-template-columns: repeat(2, 1fr); } .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: -100%; top: 0; bottom: 0; width: 260px; }
+    .sidebar.active { left: 0; box-shadow: 8px 0 30px rgba(0,0,0,0.5); }
+    .mobile-toggle { display: block; }
+    .widget-grid, .grid-2, .grid-3, .grid-4, .grid-5, .rg-stats-grid { grid-template-columns: 1fr; }
+    .search-box { display: none; }
+    .top-actions .btn span { display: none; }
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ============================================================
+   Accent Color — App Theme (ব্যাকগ্রাউন্ড/টেক্সট) থেকে সম্পূর্ণ আলাদা, স্বতন্ত্র অক্ষ। শুধু
+   --accent/--accent-2/--accent-glow বদলায় (বাটন, অ্যাক্টিভ ন্যাভ, চার্ট হাইলাইট, প্রোগ্রেস বার
+   ইত্যাদি) — কখনো ব্যাকগ্রাউন্ড/টেক্সট রঙে হাত দেয় না। তাই কনট্রাস্ট বাগের কোনো ঝুঁকি নেই: এই
+   ব্লকগুলো stylesheet-এ body[data-app-theme="..."] ব্লকের (উপরে) পরে আসে বলে, একই specificity
+   হওয়া সত্ত্বেও source-order অনুযায়ী এই accent রঙই শেষ পর্যন্ত প্রয়োগ হয় — অর্থাৎ যেকোনো App
+   Theme-এর সাথে (Classic Glass/Aqua Dash) যেকোনো Accent Color
+   মেশানো যায়, প্রতিটা কম্বিনেশনই নিরাপদ। ডিফল্ট 'ocean' — :root-এ আগে থেকেই সংজ্ঞায়িত।
+   ============================================================ */
+body[data-theme="emerald"] { --accent: #10b981; --accent-2: #14b8a6; --accent-glow: rgba(16, 185, 129, 0.22); }
+body[data-theme="sunset"] { --accent: #f97316; --accent-2: #ec4899; --accent-glow: rgba(249, 115, 22, 0.22); }
+body[data-theme="royal"] { --accent: #8b5cf6; --accent-2: #06b6d4; --accent-glow: rgba(139, 92, 246, 0.24); }
+body[data-theme="ruby"] { --accent: #e11d48; --accent-2: #f43f5e; --accent-glow: rgba(225, 29, 72, 0.22); }
+body[data-theme="midnight"] { --accent: #6366f1; --accent-2: #818cf8; --accent-glow: rgba(99, 102, 241, 0.22); }
+body[data-theme="rosegold"] { --accent: #f472b6; --accent-2: #fbbf24; --accent-glow: rgba(244, 114, 182, 0.22); }
+body[data-theme="forest"] { --accent: #22c55e; --accent-2: #84cc16; --accent-glow: rgba(34, 197, 94, 0.22); }
+body[data-theme="crimson"] { --accent: #dc2626; --accent-2: #f97316; --accent-glow: rgba(220, 38, 38, 0.22); }
+body[data-theme="arctic"] { --accent: #38bdf8; --accent-2: #818cf8; --accent-glow: rgba(56, 189, 248, 0.22); }
+
+/* ============================================================
+   Accent Color টেক্সচার প্যাটার্ন — ডার্ক-বেসড App Theme-গুলোতে (Classic Glass, Soft Dark)
+   ড্যাশবোর্ড widget card-এ Accent Color অনুযায়ী আলাদা সূক্ষ্ম প্যাটার্ন দেখায়।
+   হালকা/মিনিমাল App Theme-গুলোতে (Aqua Dash, Modern Light, Ocean Blue, Sunrise Gradient)
+   ইচ্ছাকৃতভাবে এই টেক্সচার বন্ধ রাখা হয়েছে (ওপরের body[data-app-theme="..."] ব্লকে
+   background-image:none) — ওগুলোর "ক্লিন/মিনিমাল" লুক অক্ষুণ্ণ রাখতে।
+
+   ⚠️ নোট (থিম আপডেট): আগে Pine Sidebar/Aurora Sidebar থিম দুটোও এখানে যোগ করা ছিল (তখন সেগুলোর
+   মূল কনটেন্ট এরিয়া Classic Glass-এর ডার্ক প্যালেট ধরে রাখত)। থিম দুটো সম্পূর্ণ সরিয়ে ফেলার সাথে
+   সাথে এই সিলেক্টর থেকেও বাদ দেওয়া হয়েছে, আর নতুন সংযোজন Soft Dark (এটাও ডার্ক-বেসড) যোগ করা হলো।
+
+   থিম ↔ প্যাটার্নের সম্পর্ক (মুড/রঙের সাথে সামঞ্জস্যপূর্ণভাবে বাছাই করা):
+     Ocean (ডিফল্ট) → Ripples (জলতরঙ্গ)      | Arctic  → Chevron (বরফের ধারালো রেখা)
+     Emerald/Forest  → Topographic (ভূ-প্রকৃতি) | Royal   → Hexagonal Art-Deco
+     Sunset/RoseGold → Paisley Swirl           | Midnight→ Hexagram Stars (রাতের আকাশ)
+     Ruby/Crimson    → Abstract Calligraphic Flourish
+   ============================================================ */
+body:not([data-app-theme])[data-theme="arctic"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="arctic"] .widget-grid .card { background-image: url('../assets/textures/chevron_dark.svg'); background-size: 160px 160px; }
+
+body:not([data-app-theme])[data-theme="emerald"] .widget-grid .card,
+body:not([data-app-theme])[data-theme="forest"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="emerald"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="forest"] .widget-grid .card { background-image: url('../assets/textures/topo_dark.svg'); background-size: 160px 160px; }
+
+body:not([data-app-theme])[data-theme="royal"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="royal"] .widget-grid .card { background-image: url('../assets/textures/hexdeco_dark.svg'); background-size: 180px 180px; }
+
+body:not([data-app-theme])[data-theme="sunset"] .widget-grid .card,
+body:not([data-app-theme])[data-theme="rosegold"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="sunset"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="rosegold"] .widget-grid .card { background-image: url('../assets/textures/paisley_dark.svg'); background-size: 160px 160px; }
+
+body:not([data-app-theme])[data-theme="midnight"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="midnight"] .widget-grid .card { background-image: url('../assets/textures/hexagram_dark.svg'); background-size: 180px 180px; }
+
+body:not([data-app-theme])[data-theme="ruby"] .widget-grid .card,
+body:not([data-app-theme])[data-theme="crimson"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="ruby"] .widget-grid .card,
+body[data-app-theme="soft-dark"][data-theme="crimson"] .widget-grid .card { background-image: url('../assets/textures/calligraphy_dark.svg'); background-size: 160px 160px; }
+
+
+/* থিম সিলেক্টর কার্ড — .apptheme-option (App Theme, ব্যাকগ্রাউন্ড/টেক্সট) এবং .theme-option
+   (Accent Color, শুধু বাটন/হাইলাইট রঙ) সম্পূর্ণ আলাদা দুইটা ক্লাস — app.js-এর applyAppTheme()/
+   applyTheme() যার যার querySelectorAll দিয়ে নিজ নিজ active state ম্যানেজ করে, একটার toggle
+   অন্যটাকে প্রভাবিত করে না। দুটোই একই ইন্টারঅ্যাকশন-ভাষা শেয়ার করে (হোভার/অ্যাক্টিভ অ্যানিমেশন)। */
+.apptheme-option, .theme-option { cursor: pointer; border: 2px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; }
+.apptheme-option::after, .theme-option::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.05)); opacity: 0; transition: opacity 0.3s ease; }
+.apptheme-option:hover, .theme-option:hover { border-color: var(--border-hover); transform: translateY(-4px) scale(1.02); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.apptheme-option:hover::after, .theme-option:hover::after { opacity: 1; }
+.apptheme-option:active, .theme-option:active { transform: translateY(-1px) scale(0.98); }
+.apptheme-option.active, .theme-option.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow), 0 4px 16px var(--accent-glow); transform: translateY(-2px); }
+.apptheme-option.active .apptheme-swatch, .theme-option.active .theme-swatch { animation: swatchPulse 2s ease-in-out infinite; }
+@keyframes swatchPulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); } 50% { box-shadow: 0 0 12px 4px var(--accent-glow); } }
+/* App Theme সোয়াচ সেই থিমের প্রকৃত ব্যাকগ্রাউন্ড রঙ দেখায় (ইনলাইন style-এ), ভিতরের ছোট পিলটা (span)
+   সেই থিমের ডিফল্ট accent gradient দেখায় — এক নজরেই পুরো থিমের মূল রঙগুলো বোঝা যায় */
+.apptheme-swatch { width: 100%; height: 36px; border-radius: 8px; margin-bottom: 8px; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; align-items: center; justify-content: center; }
+.apptheme-swatch span { display: block; width: 60%; height: 10px; border-radius: 5px; }
+.apptheme-option:hover .apptheme-swatch { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+/* Accent Color সোয়াচ — শুধু গ্র্যাডিয়েন্ট প্রিভিউ (কোনো ব্যাকগ্রাউন্ড/টেক্সট পরিবর্তন করে না) */
+.theme-swatch { width: 100%; height: 36px; border-radius: 8px; margin-bottom: 8px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.theme-option:hover .theme-swatch { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.theme-option-name { font-size: 11px; font-weight: 600; color: var(--text-main); transition: color 0.2s ease; }
+.apptheme-option.active .theme-option-name, .theme-option.active .theme-option-name { color: var(--accent); }
+
+/* Dashboard Theme Picker Popup */
+.dash-theme-picker { position: fixed; z-index: 9999; background: var(--surface-3); border: 1px solid var(--border); border-radius: 12px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); backdrop-filter: blur(16px); display: none; width: 210px; max-height: 80vh; overflow-y: auto; animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dash-theme-picker.show { display: block; }
+.dash-theme-picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.dash-theme-picker-grid .apptheme-option, .dash-theme-picker-grid .theme-option { padding: 5px; border-radius: 8px; border-width: 1.5px; }
+.dash-theme-picker-grid .apptheme-swatch, .dash-theme-picker-grid .theme-swatch { height: 24px; border-radius: 5px; margin-bottom: 3px; }
+.dash-theme-picker-grid .theme-option-name { font-size: 8px; letter-spacing: 0; }
+.dash-theme-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
+.dash-theme-btn:hover { transform: scale(1.15) rotate(15deg); box-shadow: 0 0 16px var(--accent-glow); }
+.dash-theme-btn:active { transform: scale(0.95); }
+.dash-theme-btn i { color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+
+/* টগল সুইচ কম্পোনেন্ট — এই একই .mode-switch ক্লাস ZKTeco Enable/Disable টগলেও পুনর্ব্যবহার হয়
+   (Settings পেজ), তাই জেনেরিক অংশটুকু রাখা হলো */
+.mode-switch { display: inline-block; cursor: pointer; }
+.mode-switch input { display: none; }
+.mode-switch-track { position: relative; display: flex; align-items: center; justify-content: space-between; width: 64px; height: 30px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 30px; padding: 0 7px; transition: background 0.3s ease; }
+.mode-switch-track i { font-size: 13px; color: var(--text-dim); z-index: 1; transition: color 0.3s ease; }
+.mode-switch-thumb { position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 2px 6px rgba(0,0,0,0.3); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.mode-switch input:checked + .mode-switch-track .mode-switch-thumb { transform: translateX(34px); }
+
+/* ============================================================
+   এনিমেশন — সফটওয়্যারকে আরও প্রাণবন্ত ও আকর্ষণীয় করার জন্য
+   ============================================================ */
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes softPulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); } 50% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes shimmerMove { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes popOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.95); } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+.page-view { animation: fadeSlideIn 0.38s ease; }
+.card, .table-wrap, .widget-grid > * { animation: fadeSlideIn 0.42s ease both; }
+.card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow); border-color: var(--border-hover); }
+.modal-box { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.modal-ov.show { animation: fadeIn 0.2s ease; }
+/* মোডাল বন্ধ করার সময়ও এখন একটা মসৃণ fade + scale-out ট্রানজিশন হয় (আগে সাথে সাথে অদৃশ্য হয়ে
+   যেত) — app.close()-এ সংশ্লিষ্ট JS লজিক এই ক্লাসটা যোগ করে অ্যানিমেশন শেষ হওয়ার পরে .show সরিয়ে দেয় */
+.modal-ov.closing { animation: fadeOut 0.16s ease forwards; }
+.modal-ov.closing .modal-box { animation: popOut 0.16s ease forwards; }
+.btn, .action-btn, .nav-item, .tab { transition: all 0.2s ease; }
+.btn:hover, .action-btn:hover { transform: translateY(-1px); }
+.btn:active, .action-btn:active { transform: translateY(0) scale(0.97); }
+.btn-accent:hover { animation: softPulse 1.4s ease infinite; }
+.logo-icon { animation: gentleFloat 4s ease-in-out infinite; }
+.w-value { transition: color 0.3s ease; }
+table tbody tr { transition: background 0.15s ease, transform 0.15s ease; }
+table tbody tr:hover { transform: translateX(2px); }
+.nav-item:hover:not(.active) { transform: translateX(3px); }
+.nav-item { position: relative; overflow: hidden; }
+.nav-item.active::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--accent),var(--accent-2)); animation: fadeSlideIn 0.3s ease; }
+.nav-item i { transition: transform 0.25s ease; }
+.nav-item:hover i { transform: scale(1.15) rotate(-4deg); }
+.autofill-field { transition: background 0.4s ease, border-color 0.4s ease; }
+.widget-icon { transition: transform 0.3s ease; }
+.card:hover .widget-icon { transform: scale(1.08) rotate(-3deg); }
+
+/* ⚠️ নতুন: ড্যাশবোর্ড উইজেট আইকনে একটা সূক্ষ্ম "breathing glow" অ্যানিমেশন — কার্ডকে আরও "জীবন্ত"
+   (live/active) অনুভূতি দেয়। ইচ্ছাকৃতভাবে শুধু box-shadow অ্যানিমেট করা হয়েছে (transform না), যাতে
+   hover-এর scale/rotate ইফেক্টের সাথে কোনো সংঘর্ষ না হয়। প্রতিটা widget card-এ সামান্য ভিন্ন delay
+   দেওয়া হয়েছে যাতে পুরো ড্যাশবোর্ড জুড়ে একটা মৃদু "wave" ইফেক্ট দেখা যায়, সব আইকন একসাথে না জ্বলে। */
+@keyframes widgetIconGlowPulse {
+  0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.18); }
+  50% { box-shadow: 0 3px 10px rgba(0,0,0,0.18), 0 0 16px 3px var(--accent-glow); }
+}
+.widget-card-anim .widget-icon { animation: widgetIconGlowPulse 3.6s ease-in-out infinite; }
+.widget-card-anim:nth-child(2) .widget-icon { animation-delay: 0.4s; }
+.widget-card-anim:nth-child(3) .widget-icon { animation-delay: 0.8s; }
+.widget-card-anim:nth-child(4) .widget-icon { animation-delay: 1.2s; }
+.widget-card-anim:nth-child(5) .widget-icon { animation-delay: 1.6s; }
+.widget-card-anim:nth-child(6) .widget-icon { animation-delay: 2.0s; }
+.widget-card-anim:nth-child(7) .widget-icon { animation-delay: 2.4s; }
+.widget-card-anim:nth-child(8) .widget-icon { animation-delay: 2.8s; }
+.widget-card-anim:nth-child(9) .widget-icon { animation-delay: 3.2s; }
+.badge { transition: transform 0.2s ease; }
+.badge-r { animation: softPulse 1.8s ease infinite; }
+tbody tr { animation: fadeSlideIn 0.35s ease both; }
+tbody tr:nth-child(1) { animation-delay: 0.02s; } tbody tr:nth-child(2) { animation-delay: 0.05s; }
+tbody tr:nth-child(3) { animation-delay: 0.08s; } tbody tr:nth-child(4) { animation-delay: 0.11s; }
+tbody tr:nth-child(5) { animation-delay: 0.14s; } tbody tr:nth-child(6) { animation-delay: 0.17s; }
+tbody tr:nth-child(7) { animation-delay: 0.20s; } tbody tr:nth-child(8) { animation-delay: 0.23s; }
+.loader-text, .login-logo-mark { animation: gentleFloat 3.5s ease-in-out infinite; }
+.close-btn { transition: transform 0.2s ease, background 0.2s ease; }
+.close-btn:hover { transform: rotate(90deg); }
+.theme-option { animation: none; }
+.toast { animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1), toastOut 0.3s ease 2.7s forwards; }
+input, select, textarea { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.tab { transition: all 0.2s ease; }
+.tab.active { animation: fadeSlideIn 0.25s ease; }
+
+/* Data Safety Page */
+.datasafety-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 18px; gap: 2px; }
+.datasafety-tab { padding: 12px 20px; cursor: pointer; font-size: 13px; color: var(--text-muted); font-weight: 600; border-bottom: 2px solid transparent; transition: all 0.25s ease; display: flex; align-items: center; gap: 8px; }
+.datasafety-tab:hover { color: var(--text-main); background: var(--surface-tint-strong); }
+.datasafety-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.datasafety-tab i { font-size: 15px; }
+.datasafety-content { display: none; animation: fadeUp 0.3s ease; }
+.datasafety-content.active { display: block; }
+.ds-export-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.ds-export-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; transition: all 0.25s ease; cursor: pointer; }
+.ds-export-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.ds-export-card i { font-size: 28px; color: var(--accent); margin-bottom: 8px; display: block; }
+.ds-export-card .ds-export-title { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.ds-export-card .ds-export-sub { font-size: 10px; color: var(--text-muted); }
+
+/* Duplicate Entry Warning */
+.dup-warn-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease; }
+.dup-warn-box { background: var(--surface-3); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 420px; width: 90%; box-shadow: 0 24px 60px rgba(0,0,0,0.4); animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.dup-warn-box h3 { font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.dup-warn-box h3 i { color: var(--yellow); font-size: 20px; }
+.dup-warn-box p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+.dup-warn-box .dup-warn-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Search row for audit log */
+.ds-search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+/* ⚠️ রাউন্ড ১৪ ফিক্স: এই ইনপুট/সিলেক্ট কোনো .fg wrapper-এর ভেতরে ছিল না, তাই আগে কোনো
+   background/color নির্ধারিত ছিল না — select বিশেষভাবে ভেঙে দেখাচ্ছিল (গ্লোবাল নিয়ম শুধু হালকা
+   টেক্সট রঙ দেয়, ব্যাকগ্রাউন্ড দেয় না — দেখুন .table-select-এর কমেন্ট)। এখন দুটোতেই স্পষ্ট
+   background/color দেওয়া হলো, .fg input/select-এর মতোই। */
+.ds-search-row input, .ds-search-row select {
+    min-width: 160px; background: var(--input-bg); border: 1px solid var(--border);
+    color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   UI পলিশ এনহ্যান্সমেন্ট — এই সেকশনটি নতুন যোগ করা হয়েছে।
+   বিদ্যমান কোনো ক্লাস/সিলেক্টর মোছা বা পরিবর্তন করা হয়নি — শুধু
+   উপরের স্টাইলগুলোর উপর সূক্ষ্ম রিফাইনমেন্ট যোগ করা হয়েছে, যাতে
+   আগের কোনো ফিচার, লেআউট বা ফাংশনালিটি না ভাঙে।
+   ============================================================ */
+
+/* মসৃণ ফন্ট রেন্ডারিং ও কাস্টম টেক্সট-সিলেকশন কালার */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: var(--accent); color: #fff; }
+
+/* কীবোর্ড দিয়ে নেভিগেট করলে স্পষ্ট ফোকাস আউটলাইন দেখা যাবে — অ্যাক্সেসিবিলিটির জন্য জরুরি */
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-item:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible, .tab:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+}
+
+/* সাধারণ কার্ডে সূক্ষ্ম উপরের হাইলাইট লাইন — গ্লাস-এফেক্টে বাড়তি গভীরতা যোগ করে */
+.card { position: relative; }
+.card::before {
+    content: ''; position: absolute; top: 0; left: 14px; right: 14px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+    pointer-events: none;
+}
+
+/* প্রাইমারি/Accent বাটনে হালকা শাইন-সুইপ হোভার ইফেক্ট — বাড়তি প্রিমিয়াম অনুভূতি */
+.btn-accent { position: relative; overflow: hidden; box-shadow: 0 4px 14px rgba(6,182,212,0.18); }
+.btn-accent::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg); transition: left 0.55s ease; pointer-events: none;
+}
+.btn-accent:hover::after { left: 130%; }
+
+/* টেবিল হেডারে সূক্ষ্ম গ্র্যাডিয়েন্ট — flat ব্যাকগ্রাউন্ডের বদলে একটু বেশি রিফাইন্ড */
+thead th { background: linear-gradient(180deg, var(--surface-tint-strong), var(--surface-tint)); }
+.table-wrap { box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); }
+
+/* সাইডবার লোগো আইকনে আরেকটু প্রিমিয়াম গ্লো ও ইনার-হাইলাইট */
+.logo-icon { box-shadow: 0 0 24px var(--accent-glow), 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2); }
+
+/* Badge-গুলোতে হালকা রঙিন গ্লো যোগ — স্ট্যাটাস আরও সহজে চোখে পড়বে */
+.badge-g { box-shadow: 0 0 8px rgba(16,185,129,0.10); }
+.badge-r { box-shadow: 0 0 8px rgba(239,68,68,0.12); }
+.badge-y { box-shadow: 0 0 8px rgba(245,158,11,0.10); }
+.badge-b { box-shadow: 0 0 8px rgba(6,182,212,0.10); }
+
+/* টপবারের নিচে সূক্ষ্ম শ্যাডো — মূল কন্টেন্ট থেকে হালকা ডেপথ আলাদা করার জন্য */
+.topbar { box-shadow: 0 1px 0 rgba(255,255,255,0.04), 0 4px 20px rgba(0,0,0,0.15); }
+
+/* সাইডবার নেভিগেশনে হোভার করলে হালকা background-tint (আগে শুধু transform ছিল) */
+.nav-item:hover:not(.active) { background: var(--surface-tint); }
+
+/* লগইন বক্সের উপরের এলিমেন্টগুলোতে হালকা গ্র্যাডিয়েন্ট বর্ডার-গ্লো টাচ */
+.login-box { box-shadow: 0 32px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(6,182,212,0.06), 0 0 60px rgba(139,92,246,0.08); }
+
+/* যেসব ইউজার সিস্টেম সেটিংসে "reduced motion" চালু রেখেছেন (মোশন-সংবেদনশীলতা/অ্যাক্সেসিবিলিটি
+   কারণে) তাদের জন্য ভারী/দীর্ঘ অ্যানিমেশনগুলো প্রায় বন্ধ করে দেওয়া হচ্ছে — মূল ফাংশনালিটি অক্ষুণ্ণ
+   থেকেই শুধু চলাচল/মোশন কমে যাবে */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ============================================================================
+   PDF/এক্সেল প্রিন্ট রিপোর্ট, ছোট স্ক্রিন প্রিন্ট প্রিভিউ ইত্যাদির জন্য .no-print অলরেডি অন্য জায়গায়
+   হ্যান্ডেল করা আছে (নিচে খুঁজুন যদি ভবিষ্যতে দরকার হয়)। এই লাইনের পরে আগে ৫টা "Full Theme" (Style
+   Pack) ব্লক (Flat Corporate/Neon Cyber/Neumorph Soft/Retro Terminal + অসংখ্য combination) ছিল,
+   যেগুলো সরিয়ে ফেলা হয়েছে (দেখুন CHANGELOG) — নতুন unified "App Theme" ব্যবস্থা উপরের দিকে
+   :root ও body[data-app-theme="..."] ব্লকগুলোতেই সম্পূর্ণভাবে সংজ্ঞায়িত।
+   ============================================================================ */
