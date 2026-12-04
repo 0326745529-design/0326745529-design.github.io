@@ -1,0 +1,42 @@
+# robots.txt — https://iaemon.me/
+# সব সার্চ ইঞ্জিন ও AI ক্রলারকে পাবলিক পোর্টফোলিও পড়ার অনুমতি দেওয়া হয়েছে।
+
+User-agent: *
+Allow: /
+
+# AI অ্যাসিস্ট্যান্ট ও AI সার্চ ক্রলার (স্পষ্টভাবে অনুমোদিত)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# AI-বান্ধব সাইট-সারাংশ (llmstxt.org স্ট্যান্ডার্ড):
+# https://iaemon.me/llms.txt
+
+# sitemap.xml তৈরি করলে নিচের লাইনের শুরুর # চিহ্ন মুছে দিন:
+# Sitemap: https://iaemon.me/sitemap.xml

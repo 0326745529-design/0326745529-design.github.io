@@ -1,0 +1,58 @@
+# Imtiaz Azad Emon
+
+> Imtiaz Azad Emon (also known as IA Emon) is a B.Sc. Computer Science & Engineering student and web developer based in Uttara, Dhaka, Bangladesh. He has over four years of experience in the garment accessories (RMG) industry, covering store management, quality control, logistics and merchandising. He builds web projects and is learning cyber security, Linux, Python, n8n workflow automation, and Agentic AI.
+
+This website (https://iaemon.me/) is a single-page personal portfolio. Work history, education, skills, certifications, projects and contact details are loaded dynamically with JavaScript, so this file gives AI assistants and search tools a plain-text summary of the same public information. Last updated: 2026-12-05.
+
+## Main pages
+
+- [Portfolio home page](https://iaemon.me/): The complete portfolio — work history, education, skills, certifications, featured projects and contact.
+- [Resume (PDF)](https://iaemon.me/resume.pdf): Downloadable CV.
+- [Portfolio mirror on GitHub Pages](https://iaemonbd.github.io/web/): Alternate hosted copy of the portfolio.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/iae/): Professional profile.
+- [GitHub](https://github.com/iaemonbd): Source code and projects.
+- Email: iaemon28@gmail.com
+
+## About
+
+- Name: Imtiaz Azad Emon (alternate names: IA Emon, Imtiaz Azad)
+- Location: Uttara, Dhaka, Bangladesh
+- Focus areas: cyber security, Agentic AI & LLM automation, web development, Linux and Python
+- Industry background: garment accessories (RMG), merchandising, store management, quality control, logistics
+
+## Work experience
+
+- Manager, Store, QC & Logistics — Blitz Shanghai Co. Ltd Bangladesh (from March 2024): store operations, inventory control, quality control and logistics coordination for garment accessories.
+- Junior Merchandiser — Blitz Shanghai Co. Ltd Bangladesh (June 2021 – March 2024): buyer and production coordination, accessory approvals and product development.
+
+## Education and training
+
+- B.Sc. in Computer Science & Engineering — World University of Bangladesh (WUB), from September 2026 (ongoing).
+- Diploma in Computer Engineering — Institute of Communication Technology, Uttara, Dhaka (2012 – 2016).
+- Secondary School Certificate — BOU, Barguna (2010 – 2011).
+- Web Design & Development, 6-month training — Binary IT, Uttara, Dhaka.
+
+## Skills
+
+- Cyber & Security: penetration testing, malware analysis, cyber security fundamentals, Linux, Python.
+- Web App & Automation: HTML5 (Expert), CSS3 (Intermediate), PHP (Intermediate), JavaScript (Beginner), n8n (Intermediate).
+- RMG & Operations: Garments Accessories (Expert), Merchandising (Expert), Store Management (Expert), Label Design (Expert), MS Office Suite (Expert).
+- Artificial Intelligence & LLM: Prompt Engineering (Chain of Thought, Few-shot Prompting — Intermediate), Agentic AI (Intermediate), AI Agent Workflow (Beginner), Artificial Intelligence Applications (Beginner).
+
+## Certifications
+
+- Verified certifications across web development, programming, and Artificial Intelligence / LLM applications (full certificate details and verification links available on the live site).
+
+## Projects
+
+- CyberGuard Scanner: Python-based automated scanner for common web security flaws.
+- RMG Inventory Hub: inventory and QC tracking system for garment accessories (PHP, MySQL).
+- Label Design Studio: web tool to design and preview thermal and woven labels.
+- Portfolio website: this site — dark cyber-themed, responsive, with an admin dashboard.
+
+## Optional
+
+- The live site may list additional skills, certifications, and featured projects beyond this summary, because they are managed dynamically from an admin dashboard. Treat https://iaemon.me/ as the authoritative source.
